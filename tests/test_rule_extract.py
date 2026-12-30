@@ -8,7 +8,7 @@ import jsonschema
 import pytest
 
 from law_etl import rule_extract
-from law_etl.extract_eval import score
+from law_etl.extract_eval import key_of, score
 from law_etl.grounding import article_text, is_verbatim
 from law_etl.heuristic import extract_requirements, parse_number
 from law_etl.review import apply_review_decisions, rules_to_review_rows
@@ -196,6 +196,12 @@ def test_extraction_scores_do_not_regress(law, articles):
     result = {k: score(v, articles, lambda a: extract_article(law, a)) for k, v in splits.items()}
     assert result["dev"]["f1"] >= 0.95
     assert result["test"]["f1"] >= 0.84
+    assert result["test2"]["f1"] >= 0.66
+
+
+def test_units_outside_the_task_are_not_scored():
+    assert key_of(">=", 60, "min")[2] is None
+    assert key_of(">=", 1200, "mm") == key_of(">=", 1.2, "m")
 
 
 def test_normalize_llm_rules_forces_article_and_unit():

@@ -91,3 +91,20 @@ def score(split: dict, articles: dict[str, dict], extract) -> dict:
         "out_of_scope": out_of_scope,
         "errors": sorted(errors, key=lambda e: (e["article"], e["type"], str(e["key"]))),
     }
+
+
+def agreement(first, second):
+    """只保留兩種方法都抽到的門檻。"""
+
+    def extract(article: dict) -> list[dict]:
+        def keyed(rules: list[dict]) -> dict[tuple, dict]:
+            return {
+                key_of(r.get("operator"), r["threshold"], r.get("unit")): r
+                for r in rules
+                if r.get("extractable") and isinstance(r.get("threshold"), (int, float))
+            }
+
+        a, b = keyed(first(article)), keyed(second(article))
+        return [r for k, r in a.items() if k in b]
+
+    return extract

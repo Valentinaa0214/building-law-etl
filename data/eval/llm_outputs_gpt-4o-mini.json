@@ -1,0 +1,4955 @@
+{
+ "model": "gpt-4o-mini",
+ "temperature": 0,
+ "run_date": "2026-12-31",
+ "outputs": {
+  "10": [
+   {
+    "rule_id": "BTR-BUILD-CORRIDOR-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "corridor.height_mm",
+    "operator": ">=",
+    "threshold": 1500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "廊身兩側牆壁之高度應在一‧五公尺以上。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILD-CORRIDOR-CLEARANCE-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "corridor.clearance_mm",
+    "operator": ">=",
+    "threshold": 4600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "架空走廊如穿越道路，其廊身與路面垂直淨距離不得小於四．六公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILD-CORRIDOR-MATERIAL-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "應為防火構造或不燃材料所建造，但側牆不能使用玻璃等容易破損之材料裝修。",
+    "confidence": 0.2,
+    "uncertain_fields": [
+     "material.type"
+    ],
+    "review_status": "review_required",
+    "notes": "此條文為材料要求，無單一門檻。"
+   }
+  ],
+  "100": [
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "69",
+    "article_ref": "第69條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor_area>500"
+     ]
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "供本編第六十九條第一類、第四類使用及第二類之養老院、兒童福利設施之建築物，其每層樓地板面積超過五○○平方公尺者。但每一○○平方公尺以內以分間牆或以防煙壁區劃分隔者，不在此限。",
+    "confidence": 0.3,
+    "uncertain_fields": [
+     "floor_area"
+    ],
+    "review_status": "review_required",
+    "notes": "條文中包含面積限制，但未明確單一門檻。"
+   }
+  ],
+  "101": [
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor_area<=500"
+     ]
+    },
+    "target": "smoke_vent.distance_m",
+    "operator": "<=",
+    "threshold": 45,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "smoke_vent_location"
+    ],
+    "source_quote": "區劃範圍內任一部份至排煙口之水平距離，不得超過四十五公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor_area<=500"
+     ]
+    },
+    "target": "smoke_vent.area_sqm",
+    "operator": ">=",
+    "threshold": 0.02,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "smoke_vent_area"
+    ],
+    "source_quote": "排煙口之開口面積，不得小於防煙區劃部份樓地板面積百分之二",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-VOLUME-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "smoke_vent.volume_cubic_m",
+    "operator": ">=",
+    "threshold": 120,
+    "unit": "cubic_m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "smoke_vent_volume"
+    ],
+    "source_quote": "其排風量不得小於每分鐘一二○立方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-AREA-PER-SQM-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor_area>0"
+     ]
+    },
+    "target": "smoke_vent.volume_per_sqm_cubic_m",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "cubic_m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "smoke_vent_area"
+    ],
+    "source_quote": "並不得小於防煙區劃部份之樓地板面積每平方公尺一立方公尺",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "smoke_vent.height_mm",
+    "operator": ">=",
+    "threshold": 1800,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "smoke_vent_installation"
+    ],
+    "source_quote": "應垂吊於高出樓地板面一‧八公尺之位置",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-SWITCH-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "smoke_vent.switch_height_mm",
+    "operator": ">=",
+    "threshold": 800,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "smoke_vent_switch"
+    ],
+    "source_quote": "開關位置應在距離樓地板面八十公分以上一．五公尺以下之牆面上",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-POWER-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第6款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "需要電源之排煙設備，應有緊急電源及配線之設置，並依建築設備編規定辦理",
+    "confidence": 0.3,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   },
+   {
+    "rule_id": "BTR-FIRE-SMOKE-VENT-CONTROL-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第7款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "建築物高度超過三十公尺或地下層樓地板面積超過一、○○○平方公尺之排煙設備，應將控制及監視工作集中於中央管理室",
+    "confidence": 0.3,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   }
+  ],
+  "102": [
+   {
+    "rule_id": "BTR-FIRE-VENT-WINDOW-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "window.area_sqm",
+    "operator": ">=",
+    "threshold": 2,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "應設置可開向戶外之窗戶，其面積不得小於二平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-WINDOW-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "window.area_sqm",
+    "operator": ">=",
+    "threshold": 3,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "二者兼用時，不得小於三平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-EXHAUST-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "exhaust.opening_area_sqm",
+    "operator": ">=",
+    "threshold": 4,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "應依其規定位置開設面積在四平方公尺以上之排煙口",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-EXHAUST-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "exhaust.opening_area_sqm",
+    "operator": ">=",
+    "threshold": 6,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "（兼排煙室使用時，應為六平方公尺以上）",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-PIPE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "pipe.cross_section_area_sqm",
+    "operator": ">=",
+    "threshold": 6,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "排煙管道之內部斷面積，不得小於六平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-PIPE-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "pipe.cross_section_area_sqm",
+    "operator": ">=",
+    "threshold": 9,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "（兼排煙室使用時，不得小於九平方公尺）",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-FAN-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fan.capacity_cubic_meter_per_second",
+    "operator": ">=",
+    "threshold": 4,
+    "unit": "m3/s",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "設有每秒鐘可進、排四立方公尺以上之進風機、排煙機者",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-INLET-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第5款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "inlet.opening_area_sqm",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "進風口之開口面積，不得小於一平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-INLET-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第5款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "inlet.opening_area_sqm",
+    "operator": ">=",
+    "threshold": 1.5,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "（兼作排煙室使用時，不得小於一‧五平方公尺）",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-PIPE-INLET-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第5款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "inlet.pipe.cross_section_area_sqm",
+    "operator": ">=",
+    "threshold": 2,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "管道之內部斷面積，不得小於二平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-VENT-PIPE-INLET-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第4章 第2節",
+    "article_ref": "第5款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "inlet.pipe.cross_section_area_sqm",
+    "operator": ">=",
+    "threshold": 3,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "（兼作排煙室使用時，不得小於三平方公尺）",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "103": [],
+  "115": [
+   {
+    "rule_id": "BTR-FIRE-ALARM-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor.area_sqm>=300",
+      "floor.level>=6"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 300,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "地下層或無開口之樓層或第六層以上之樓層，各層之樓地板面積在三○○平方公尺以上者。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ALARM-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "retail_market",
+      "boarding_house",
+      "residential_building"
+     ],
+     "conditions": [
+      "floor.area_sqm>=500",
+      "floor.level<=5"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 500,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "零售市場、寄宿舍、集合住宅應為五○○平方公尺以上：第五款至第九款使用各層之樓地板面積在五○○公尺以上者。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ALARM-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor.area_sqm>=1000",
+      "floor.level<=9"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 1000,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "第九款之其他工作場所在一、○○○平方公尺以上者。",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ALARM-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor.area_sqm>=200",
+      "floor.level>3",
+      "floor.has_automatic_alarm==false"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 200,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "手動報警設備：第三層以上，各層之樓地板面積在二○○平方公尺以上，且未裝設自動警報設備之樓層，應依建築設備編規定設置之。",
+    "confidence": 0.88,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ALARM-005",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "floor.level>6",
+      "floor.has_automatic_alarm==true"
+     ]
+    },
+    "target": "floor.level",
+    "operator": ">=",
+    "threshold": 6,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "廣播設備：第六層以上（集合住宅除外），裝設火警自動警報設備之樓層，應裝設之。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "131": [
+   {
+    "rule_id": "BTR-BUILDING-STORE-ACCESS-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "store.continuous"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 3000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_design"
+    ],
+    "source_quote": "二百平方公尺以上，一千平方公尺以下之通路寬度應三公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-BUILDING-STORE-ACCESS-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "store.continuous"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 4000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_design"
+    ],
+    "source_quote": "三千平方公尺以下之通路寬度應四公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-BUILDING-STORE-ACCESS-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "store.continuous"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 6000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_design"
+    ],
+    "source_quote": "超過三千平方公尺之通路寬度應六公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   }
+  ],
+  "14": [
+   {
+    "rule_id": "BTR-BUILDING-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第二章 一般設計通則",
+    "article_ref": "第三節 建築物高度",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "building.height_mm",
+    "operator": "<=",
+    "threshold": 15000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "建築物高度不得超過基地面前道路寬度之一‧五倍加六公尺。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-BUILDING-HEIGHT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第二章 一般設計通則",
+    "article_ref": "第三節 建築物高度",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "基地面前道路寬度未達七公尺者"
+     ]
+    },
+    "target": "building.height_mm",
+    "operator": "<=",
+    "threshold": 9000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "前項基地面前道路之寬度未達七公尺者，以該道路中心線深進三‧五公尺範圍內，建築物之高度不得超過九公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   }
+  ],
+  "164-1": [
+   {
+    "rule_id": "BTR-VOLUME-VOID-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "住宅",
+      "集合住宅"
+     ]
+    },
+    "target": "void.area_sqm",
+    "operator": ">=",
+    "threshold": 15,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "挑空部分每處面積不得小於十五平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VOLUME-VOID-AREA-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "住宅",
+      "集合住宅"
+     ]
+    },
+    "target": "void.total_area_sqm",
+    "operator": "<=",
+    "threshold": 0.1,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "各處面積合計不得超過該基地內建築物允建總容積樓地板面積十分之一",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VOLUME-VOID-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "住宅",
+      "集合住宅"
+     ]
+    },
+    "target": "void.height_mm",
+    "operator": "<=",
+    "threshold": 6000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "挑空樓層高度不得超過六公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VOLUME-VOID-HEIGHT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "住宅",
+      "集合住宅"
+     ]
+    },
+    "target": "non_void.height_mm",
+    "operator": "<=",
+    "threshold": 6000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其旁側之未挑空部分上、下樓層高度合計不得超過六公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VOLUME-VOID-HEIGHT-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "住宅",
+      "集合住宅"
+     ]
+    },
+    "target": "ground_floor.height_mm",
+    "operator": "<=",
+    "threshold": 4200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "地面一層樓層高度不得超過四點二公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VOLUME-VOID-HEIGHT-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "住宅",
+      "集合住宅"
+     ]
+    },
+    "target": "other_floors.height_mm",
+    "operator": "<=",
+    "threshold": 3600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其餘各樓層之樓層高度均不得超過三點六公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VOLUME-VOID-HEIGHT-005",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": false,
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "同一戶空間變化需求而採不同樓板高度之構造設計時，其樓層高度最高不得超過四點二公尺",
+    "confidence": 0.3,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為條件性規定，無法抽取單一門檻。"
+   }
+  ],
+  "166-1": [
+   {
+    "rule_id": "BTR-VOLUME-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.permit_valid"
+     ]
+    },
+    "target": "building.height_mm",
+    "operator": "<=",
+    "threshold": 4200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "地面一層樓高度應不超過四點二公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-VOLUME-HEIGHT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.permit_valid"
+     ]
+    },
+    "target": "building.height_mm",
+    "operator": "<=",
+    "threshold": 3600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其餘各樓層之高度應不超過三點六公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-VOLUME-SHADOW-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第九章 容積設計",
+    "version": "2026-02-23",
+    "extractable": false,
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "應檢討該建築物在冬至日所造成之日照陰影，使鄰近基地有一小時以上之有效日照；臨接道路部分，自道路中心線起算十公尺範圍內，該部分建築物高度不得超過十五公尺。",
+    "confidence": 0.2,
+    "uncertain_fields": [
+     "building.shadow_effect"
+    ],
+    "review_status": "review_required",
+    "notes": "此條文涉及日照陰影的檢討，無法明確抽取單一門檻。"
+   }
+  ],
+  "183": [
+   {
+    "rule_id": "BTR-EVAC-CORRIDOR-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 2000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "地下使用單元臨接地下通道之寬度，不得小於二公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 20,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "自地下使用單元內之任一點，至地下通道或專用直通樓梯出入口之步行距離不得超過二十公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "208": [
+   {
+    "rule_id": "BTR-FIRE-EXTINGUISHER-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_extinguisher.count",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "unit",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "每一○○平方公尺範圍內配置適當之泡沫、乾粉或二氧化碳滅火器一具",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-EXTINGUISHER-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_extinguisher.height_mm",
+    "operator": "<=",
+    "threshold": 1000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其上端與樓地板面之距離，十八公斤以上者不得超過一公尺",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "220": [
+   {
+    "rule_id": "BTR-VENT-AIRFLOW-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "airflow.supply_capacity_cubic_meter_per_hour",
+    "operator": ">=",
+    "threshold": 30,
+    "unit": "cubic_meter_per_hour",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "按樓地板面積每平方公尺應有每小時三十立方公尺以上之新鮮外氣供給能力",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VENT-AIRFLOW-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "airflow.supply_capacity_cubic_meter_per_hour",
+    "operator": ">=",
+    "threshold": 15,
+    "unit": "cubic_meter_per_hour",
+    "severity": "high",
+    "exceptions": [
+     "使用空調設備"
+    ],
+    "evidence_required": [],
+    "source_quote": "但使用空調設備者每小時供給量得減為十五立方公尺以上",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VENT-AIRFLOW-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "airflow.supply_capacity",
+    "operator": ">",
+    "threshold": "排氣量",
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "平時之給氣量，應經常保持在排氣量之上",
+    "confidence": 0.7,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VENT-AIRFLOW-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "airflow.supply_capacity",
+    "operator": ">",
+    "threshold": "排氣量",
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "平時之給氣量並應大於排氣量",
+    "confidence": 0.7,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "223": [
+   {
+    "rule_id": "BTR-VENT-VENTILATION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "ventilation.diameter_mm",
+    "operator": ">=",
+    "threshold": 150,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "應設置直徑十五公分以上可開啟之圓形護蓋以供測量風量使用。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "24": [
+   {
+    "rule_id": "BTR-BUILDING-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第3節 建築物高度",
+    "article_ref": "第3條",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "building.height_mm",
+    "operator": "<=",
+    "threshold": 36000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "未實施容積管制地區建築物高度不得超過三十六公尺及十二層樓。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   }
+  ],
+  "251": [
+   {
+    "rule_id": "BTR-FIRE-WATER-PIPE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "water_pipe.diameter_mm",
+    "operator": ">=",
+    "threshold": 100,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "高層建築物應另設置室內供消防隊專用之連結送水管，其管徑應為一百公厘以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-PUMP-WATER-OUTPUT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height_over_60m"
+     ]
+    },
+    "target": "pump.water_output_lpm",
+    "operator": ">=",
+    "threshold": 2400,
+    "unit": "l/min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其幫浦出水口之水量不得小於二千四百公升／分",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-PUMP-WATER-OUTPUT-INCREASE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height_over_60m",
+      "water_pipe.count_less_than_4"
+     ]
+    },
+    "target": "pump.water_output_increase_lpm",
+    "operator": ">=",
+    "threshold": 800,
+    "unit": "l/min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "每增加一支出水量加八百公升／分",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-WATER-PRESSURE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height_over_60m"
+     ]
+    },
+    "target": "water_output.pressure_kgf_cm2",
+    "operator": ">=",
+    "threshold": 3.5,
+    "unit": "kgf/cm2",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "出水口之出水壓力不得小於三‧五公斤／平方公分",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "252": [
+   {
+    "rule_id": "BTR-BUILDING-EQUIPMENT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "article_text",
+    "article_ref": "第十二章 第四節",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "light_source.angle_degree",
+    "operator": ">=",
+    "threshold": 15,
+    "unit": "degree",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "六十公尺以上之高層建築物應設置光源俯角十五度以上，三百六十度方向皆可視認之航空障礙燈。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "265": [
+   {
+    "rule_id": "BTR-SLOPE-BUILDING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "building.wall_distance_mm",
+    "operator": ">=",
+    "threshold": 2000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "基地地面上建築物外牆距離高度一點五公尺以上之擋土設施者，其建築物外牆與擋土牆設施間應有二公尺以上之距離。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-SLOPE-BUILDING-HORIZONTAL-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "但建築物外牆各點至高度三點六公尺以上擋土設施間之水平距離，應依左列公式計算：Ｈ－３‧６ Ｄ≧２＋────── ４",
+    "confidence": 0.2,
+    "uncertain_fields": [
+     "horizontal_distance_formula"
+    ],
+    "review_status": "review_required",
+    "notes": "此條文包含計算公式，無法抽取單一門檻。"
+   }
+  ],
+  "278": [
+   {
+    "rule_id": "BTR-FACTORY-FLOOR-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第十四章 工廠類建築物",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "作業廠房樓地板面積一千五百平方公尺以上者"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 1500,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "作業廠房樓地板面積一千五百平方公尺以上者，應設一處裝卸位；面積超過一千五百平方公尺部分，每增加四千平方公尺，應增設一處。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FACTORY-LOADING-SPACE-LENGTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第十四章 工廠類建築物",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "loading.space.length_mm",
+    "operator": ">=",
+    "threshold": 13000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "前項裝卸位長度不得小於十三公尺，寬度不得小於四公尺，淨高不得低於四點二公尺。",
+    "confidence": 0.95,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FACTORY-LOADING-SPACE-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第十四章 工廠類建築物",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "loading.space.width_mm",
+    "operator": ">=",
+    "threshold": 4000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "前項裝卸位長度不得小於十三公尺，寬度不得小於四公尺，淨高不得低於四點二公尺。",
+    "confidence": 0.95,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FACTORY-LOADING-SPACE-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "",
+    "article_ref": "第十四章 工廠類建築物",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "loading.space.height_mm",
+    "operator": ">=",
+    "threshold": 4200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "前項裝卸位長度不得小於十三公尺，寬度不得小於四公尺，淨高不得低於四點二公尺。",
+    "confidence": 0.95,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "298": [],
+  "300": [
+   {
+    "rule_id": "BTR-GREEN-BUILDING-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "1",
+    "article_ref": "第1條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.has_rainwater_system",
+      "building.has_recycling_system"
+     ]
+    },
+    "target": "building.floor_area_increase_sqm",
+    "operator": "<=",
+    "threshold": 0.5,
+    "unit": "sqm",
+    "severity": "medium",
+    "exceptions": [],
+    "evidence_required": [
+     "floor_area_calculation"
+    ],
+    "source_quote": "於樓地板面積容積千分之五以內者，得不計入容積樓地板面積及不計入機電設備面積。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-GREEN-BUILDING-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "1",
+    "article_ref": "第1條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.has_rainwater_system",
+      "building.has_recycling_system"
+     ]
+    },
+    "target": "building.rooftop_protrusion_height_mm",
+    "operator": "<=",
+    "threshold": 9000,
+    "unit": "mm",
+    "severity": "medium",
+    "exceptions": [],
+    "evidence_required": [
+     "rooftop_protrusion_measurement"
+    ],
+    "source_quote": "但不超過九公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "311": [
+   {
+    "rule_id": "BTR-ENERGY-WINDOW-SOLAR-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "308-2",
+    "article_ref": "第三百零八條之二",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "學校類建築物"
+     ]
+    },
+    "target": "window.solar_gain_kwh_sqm_per_year",
+    "operator": "<=",
+    "threshold": 160,
+    "unit": "kWh/(sqm·year)",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "window_design"
+    ],
+    "source_quote": "窗面平均日射取得量應分別低於下表之基準值",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-ENERGY-WINDOW-SOLAR-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "308-2",
+    "article_ref": "第三百零八條之二",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "學校類建築物"
+     ]
+    },
+    "target": "window.solar_gain_kwh_sqm_per_year",
+    "operator": "<=",
+    "threshold": 200,
+    "unit": "kWh/(sqm·year)",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "window_design"
+    ],
+    "source_quote": "窗面平均日射取得量應分別低於下表之基準值",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-ENERGY-WINDOW-SOLAR-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "308-2",
+    "article_ref": "第三百零八條之二",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "學校類建築物"
+     ]
+    },
+    "target": "window.solar_gain_kwh_sqm_per_year",
+    "operator": "<=",
+    "threshold": 230,
+    "unit": "kWh/(sqm·year)",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "window_design"
+    ],
+    "source_quote": "窗面平均日射取得量應分別低於下表之基準值",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "318": [
+   {
+    "rule_id": "BTR-GREEN-RW-PIPE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "輸水管線之坡度及管徑設計，應符合建築設備編第二章給水排水系統及衛生設備之相關規定。",
+    "confidence": 0.2,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   },
+   {
+    "rule_id": "BTR-GREEN-RW-RAIN-PIPE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "雨水供水管路之外觀應為淺綠色，且每隔五公尺標記雨水字樣；生活雜排水回收再利用水供水管之外觀應為深綠色，且每隔四公尺標記生活雜排水回收再利用水字樣。",
+    "confidence": 0.2,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   },
+   {
+    "rule_id": "BTR-GREEN-RW-TANK-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "所有儲水槽之設計均須覆蓋以防止灰塵、昆蟲等雜物進入；地面開挖貯水槽時，必須具備預防砂土流入及防止人畜掉入之安全設計。",
+    "confidence": 0.2,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   },
+   {
+    "rule_id": "BTR-GREEN-RW-SIGN-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "雨水貯留利用設施或生活雜排水回收再利用設施，應於明顯處標示雨水貯留利用設施或生活雜排水回收再利用設施之名稱、用途或其他說明標示，其專用水栓或器材均應有防止誤用之注意標示。",
+    "confidence": 0.2,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   }
+  ],
+  "38": [
+   {
+    "rule_id": "BTR-BUILD-RAILING-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "A-2",
+      "B-2",
+      "D-2",
+      "D-3",
+      "F-3",
+      "G-2",
+      "H-2"
+     ],
+     "conditions": [
+      "building.height>=10"
+     ]
+    },
+    "target": "railing.height_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "railing_design"
+    ],
+    "source_quote": "十層以上者，不得小於一‧二○公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILD-RAILING-HEIGHT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "A-2",
+      "B-2",
+      "D-2",
+      "D-3",
+      "F-3",
+      "G-2",
+      "H-2"
+     ],
+     "conditions": [
+      "building.height<10"
+     ]
+    },
+    "target": "railing.height_mm",
+    "operator": ">=",
+    "threshold": 1100,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "railing_design"
+    ],
+    "source_quote": "設置於露臺、陽臺、室外走廊、室外樓梯、平屋頂及室內天井部分等之欄桿扶手高度，不得小於一‧一○公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILD-RAILING-OPENING-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "A-2",
+      "B-2",
+      "D-2",
+      "D-3",
+      "F-3",
+      "G-2",
+      "H-2"
+     ],
+     "conditions": []
+    },
+    "target": "railing.opening.diameter_cm",
+    "operator": "<=",
+    "threshold": 10,
+    "unit": "cm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "railing_design"
+    ],
+    "source_quote": "前項欄桿不得設有可供直徑十公分物體穿越之鏤空或可供攀爬之水平橫條",
+    "confidence": 0.95,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "39-1": [
+   {
+    "rule_id": "BTR-DESIGN-SUNLIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height_mm>21000"
+     ]
+    },
+    "target": "sunlight.effective_duration_h",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "h",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "shadow_analysis"
+    ],
+    "source_quote": "新建或增建建築物高度超過二十一公尺部分，在冬至日所造成之日照陰影，應使鄰近之住宅區或商業區基地有一小時以上之有效日照。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "4-1": [
+   {
+    "rule_id": "BTR-BUILD-WATERGATE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "not_on_slope_land"
+     ]
+    },
+    "target": "watergate.height_mm",
+    "operator": ">=",
+    "threshold": 900,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "watergate_installation"
+    ],
+    "source_quote": "應設置高度自基地地面起算九十公分以上之防水閘門（板）",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILD-WATERGATE-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "not_on_slope_land"
+     ]
+    },
+    "target": "watergate.height_mm",
+    "operator": "<",
+    "threshold": 900,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "watergate_installation"
+    ],
+    "source_quote": "其位於自基地地面起算九十公分以下部分，應設置防水閘門（板）",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "4-3": [
+   {
+    "rule_id": "BTR-WATER-RUNOFF-CAPACITY-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第一項",
+    "article_ref": "第第一項",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "new_building",
+      "no_other_legal_buildings"
+     ]
+    },
+    "target": "rainwater.collection.capacity_cubic_meter",
+    "operator": ">=",
+    "threshold": 0.045,
+    "unit": "cubic_meter/sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "building_area"
+    ],
+    "source_quote": "新建建築物且建築基地內無其他合法建築物者，以申請建築基地面積乘以零點零四五（立方公尺／平方公尺）",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-WATER-RUNOFF-CAPACITY-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第一項",
+    "article_ref": "第第一項",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "existing_buildings"
+     ]
+    },
+    "target": "rainwater.collection.capacity_cubic_meter",
+    "operator": ">=",
+    "threshold": 0.045,
+    "unit": "cubic_meter/sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "building_area"
+    ],
+    "source_quote": "建築基地內已有合法建築物者，以新建、增建或改建部分之建築面積除以法定建蔽率後，再乘以零點零四五（立方公尺／平方公尺）",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   }
+  ],
+  "43": [
+   {
+    "rule_id": "BTR-VENT-NATURAL-VENTILATION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "room.window_area_sqm",
+    "operator": ">=",
+    "threshold": 0.05,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "一般居室及浴廁之窗戶或開口之有效通風面積，不得小於該室樓地板面積百分之五。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VENT-KITCHEN-VENTILATION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "kitchen.ventilation_opening_area_sqm",
+    "operator": ">=",
+    "threshold": 0.8,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "廚房之有效通風開口面積，不得小於該室樓地板面積十分之一，且不得小於零點八平方公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-VENT-MECHANICAL-VENTILATION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "有效通風面積未達該室樓地板面積十分之一之戲院、電影院、演藝場、集會堂等之觀眾席及使用爐灶等燃燒設備之鍋爐間、工作室等，應設置符合規定之機械通風設備。",
+    "confidence": 0.2,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   }
+  ],
+  "45": [
+   {
+    "rule_id": "BTR-BUILDING-OPENING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "window.opening_distance_m",
+    "operator": ">=",
+    "threshold": 1000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "外牆或陽臺外緣距離境界線之水平距離達一公尺以上時",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILDING-OPENING-DISTANCE-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "window.opening_distance_m",
+    "operator": ">=",
+    "threshold": 2000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其相對之水平淨距離應在二公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILDING-OPENING-DISTANCE-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "window.opening_distance_m",
+    "operator": ">=",
+    "threshold": 1000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "僅一面開設者，其水平淨距離應在一公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILDING-EXHAUST-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "exhaust.distance_m",
+    "operator": ">=",
+    "threshold": 2000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "裝設廢氣排出口，其距離境界線或相對之水平淨距離應在二公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILDING-WINDOW-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "H-2",
+      "D-3",
+      "F-3"
+     ],
+     "conditions": []
+    },
+    "target": "window.sill_height_mm",
+    "operator": ">=",
+    "threshold": 1100,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "外牆設置開啟式窗戶之窗臺高度不得小於一‧一○公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUILDING-WINDOW-HEIGHT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "第八節",
+    "article_ref": "第八節 日照、採光、通風、節約能源",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "H-2",
+      "D-3",
+      "F-3"
+     ],
+     "conditions": []
+    },
+    "target": "window.sill_height_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "十層以上不得小於一‧二○公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "46-4": [
+   {
+    "rule_id": "BTR-SOUND-WALL-STRUCTURE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "wall.sound_insulation_structure",
+    "operator": "<=",
+    "threshold": 1500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "鋼筋混凝土造或密度在二千三百公斤／立方公尺以上之無筋混凝土造，含粉刷總厚度在十五公分以上。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-SOUND-WALL-STRUCTURE-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "wall.sound_insulation_structure",
+    "operator": "<=",
+    "threshold": 2200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "紅磚或其他密度在一千六百公斤／立方公尺以上之實心磚造，含粉刷總厚度在二十二公分以上。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-SOUND-WALL-STRUCTURE-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "wall.sound_insulation_structure",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "輕型鋼骨架或木構骨架為底，兩面各覆以石膏板、水泥板、纖維水泥板、纖維強化水泥板、木質系水泥板、氧化鎂板或硬質纖維板，其板材總面密度在五十五公斤／平方公尺以上，板材間以密度在六十公斤／立方公尺以上，厚度在七點五公分以上之玻璃棉、岩棉或陶瓷棉填充，且牆總厚度在十二公分以上。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-SOUND-WALL-STRUCTURE-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "其他經中央主管建築機關認可具有空氣音隔音指標 Rw 在五十分貝以上之隔音性能，或取得內政部綠建材標章之高性能綠建材（隔音性）。",
+    "confidence": 0.2,
+    "uncertain_fields": [
+     "Rw",
+     "高性能綠建材"
+    ],
+    "review_status": "review_required",
+    "notes": "此條文為其他認可標準，無明確單一門檻。"
+   }
+  ],
+  "50": [
+   {
+    "rule_id": "BTR-PLUMB-TOILET-CONSTRUCTION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "非沖洗式廁所之構造，應依左列規定：",
+    "confidence": 0.2,
+    "uncertain_fields": [
+     "便器、污水管及糞池均應為耐水材料所建造",
+     "掏糞口須有密閉裝置，並應高出地面十公分以上，且不得直接面向道路",
+     "掏糞口前方及左右三十公分以內，應鋪設混凝土或其他耐水材料",
+     "糞池上應設有內徑十公分以上之通氣管"
+    ],
+    "review_status": "review_required",
+    "notes": "條文為規定性質，無單一門檻可抽取。"
+   }
+  ],
+  "60": [
+   {
+    "rule_id": "BTR-PARKING-SPACE-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "parking.space.width_mm",
+    "operator": ">=",
+    "threshold": 2500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "每輛停車位為寬二點五公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-PARKING-SPACE-LENGTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "parking.space.length_mm",
+    "operator": ">=",
+    "threshold": 5500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "長五點五公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-PARKING-SPACE-ANGLE-LENGTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "parking.space.length_mm",
+    "operator": ">=",
+    "threshold": 6000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "停車位角度在三十度以下者，停車位長度為六公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUS-PARKING-SPACE-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "bus.parking.space.width_mm",
+    "operator": ">=",
+    "threshold": 4000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "大客車每輛停車位為寬四公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-BUS-PARKING-SPACE-LENGTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "bus.parking.space.length_mm",
+    "operator": ">=",
+    "threshold": 12400,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "長十二點四公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-MECHANICAL-PARKING-SPACE-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "mechanical.parking.space.width_mm",
+    "operator": ">=",
+    "threshold": 2500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "機械停車位每輛為寬二點五公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-MECHANICAL-PARKING-SPACE-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "mechanical.parking.space.height_mm",
+    "operator": ">=",
+    "threshold": 1800,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "淨高一點八公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-MECHANICAL-PARKING-SPACE-NON-ACCESSIBLE-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "mechanical.parking.space.non_accessible.width_mm",
+    "operator": ">=",
+    "threshold": 2200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "不供乘車人進出使用部分，寬得為二點二公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-MECHANICAL-PARKING-SPACE-NON-ACCESSIBLE-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "mechanical.parking.space.non_accessible.height_mm",
+    "operator": ">=",
+    "threshold": 1600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "淨高為一點六公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-ELEVATOR-SPACE-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "elevator.space.width_mm",
+    "operator": ">=",
+    "threshold": 3500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "應留設寬三點五公尺以上、長五點七公尺以上之昇降機道",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-ELEVATOR-SPACE-LENGTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "elevator.space.length_mm",
+    "operator": ">=",
+    "threshold": 5700,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "長五點七公尺以上之昇降機道",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-PARKING-SPACE-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "parking.space.area_sqm",
+    "operator": "<=",
+    "threshold": 40,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "每輛停車空間（不含機械式停車空間）換算容積之樓地板面積，最大不得超過四十平方公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-PARKING-ACCESS-ROAD-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "access.road.width_mm",
+    "operator": ">=",
+    "threshold": 3000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "車道供雙向通行且服務車位數未達五十輛者，得為單車道寬度",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-PARKING-ACCESS-ROAD-WIDTH-EXCEED-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "access.road.width_mm",
+    "operator": ">=",
+    "threshold": 6000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "五十輛以上者，自第五十輛車位至汽車進出口及汽車進出口至道路間之通路寬度，應為雙車道寬度",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-PARKING-ACCESS-ROAD-WIDTH-ONE-WAY-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "14",
+    "article_ref": "第十四節 停車空間",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "access.road.width_mm",
+    "operator": ">=",
+    "threshold": 3000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "但汽車進口及出口分別設置且供單向通行者，其進口及出口得為單車道寬度",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "80": [
+   {
+    "rule_id": "BTR-FIRE-PARTITION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "80",
+    "article_ref": "第80條第1項",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "building.floor_area_sqm",
+    "operator": ">=",
+    "threshold": 1000,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_partition"
+    ],
+    "source_quote": "應按其總樓地板面積每一、○○○平方公尺以具有一小時防火時效之牆壁及防火門窗等防火設備予以區劃分隔。",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-PARTITION-WALL-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "80",
+    "article_ref": "第80條第2項",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "partition.wall_height_mm",
+    "operator": ">=",
+    "threshold": 500,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_partition"
+    ],
+    "source_quote": "應自地面層起，貫穿各樓層而與屋頂交接，並突出建築物外牆面五十公分以上。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-EQUIPMENT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "80",
+    "article_ref": "第80條第3項",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_equipment.thermal_resistance",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "hour",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_equipment"
+    ],
+    "source_quote": "第一項之防火設備應具有一小時以上之阻熱性。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "86": [
+   {
+    "rule_id": "BTR-FIRE-WALL-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "連棟式或集合住宅"
+     ]
+    },
+    "target": "wall.fire_resistance_hour",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "hour",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_wall_construction"
+    ],
+    "source_quote": "應以具有一小時以上防火時效之牆壁及防火門窗等防火設備與該處之樓板或屋頂形成區劃分隔。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-WALL-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A類",
+      "D類",
+      "B-1組",
+      "B-2組",
+      "B-4組",
+      "F-1組",
+      "H-1組",
+      "B-3組",
+      "各級政府機關建築物"
+     ]
+    },
+    "target": "wall.material",
+    "operator": "==",
+    "threshold": "不燃材料",
+    "unit": null,
+    "severity": "high",
+    "exceptions": [
+     "門窗不在此限"
+    ],
+    "evidence_required": [
+     "fire_wall_material"
+    ],
+    "source_quote": "其各防火區劃內之分間牆應以不燃材料建造。但其分間牆上之門窗，不在此限。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-WALL-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "F-1組",
+      "F-2組",
+      "H-1組",
+      "H-2組"
+     ]
+    },
+    "target": "wall.material",
+    "operator": "==",
+    "threshold": "不燃材料",
+    "unit": null,
+    "severity": "high",
+    "exceptions": [
+     "寢室之分間牆上之門窗應為不燃材料製造或具半小時以上防火時效"
+    ],
+    "evidence_required": [
+     "fire_wall_material"
+    ],
+    "source_quote": "其各防火區劃內之分間牆應以不燃材料建造，寢室之分間牆上之門窗應為不燃材料製造或具半小時以上防火時效，且不適用前款但書規定。",
+    "confidence": 0.88,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-WALL-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "B-3組之廚房"
+     ]
+    },
+    "target": "wall.fire_resistance_hour",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "hour",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_wall_construction"
+    ],
+    "source_quote": "應以具有一小時以上防火時效之牆壁及防火門窗等防火設備與該樓層之樓地板形成區劃，其天花板及牆面之裝修材料以耐燃一級材料為限，並依建築設備編第五章第三節規定。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-WALL-005",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第5款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "其他經中央主管建築機關指定使用用途之建築物或居室"
+     ]
+    },
+    "target": "wall.fire_resistance_hour",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "hour",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_wall_construction"
+    ],
+    "source_quote": "應以具有一小時防火時效之牆壁及防火門窗等防火設備與該樓層之樓地板形成區劃，裝修材料並以耐燃一級材料為限。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "89-1": [],
+  "89": [
+   {
+    "rule_id": "BTR-EVAC-BUILDING-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.use_group.A",
+      "building.use_group.B",
+      "building.use_group.D",
+      "building.use_group.E",
+      "building.use_group.F",
+      "building.use_group.G",
+      "building.use_group.H",
+      "building.floors.greater_than_3"
+     ]
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": "medium",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "總樓地板面積超過一、○○○平方公尺之建築物",
+    "confidence": 0.3,
+    "uncertain_fields": [
+     "total_floor_area"
+    ],
+    "review_status": "review_required",
+    "notes": "條文中提及的總樓地板面積無明確數值，需進一步確認。"
+   }
+  ],
+  "90-1": [
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 1700,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "出入口之總寬度，其為防火構造者，不得小於觀眾席樓地板面積每十平方公尺寬十七公分之計算值",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "B-1",
+      "B-2",
+      "D-1",
+      "D-2"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 3600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [
+     {
+      "condition": "total_floor_area > 1500",
+      "threshold": 6000,
+      "unit": "mm"
+     }
+    ],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "其總寬度不得小於該用途樓層最大一層之樓地板面積每一○○平方公尺寬三十六公分之計算值；其總樓地板面積超過一、五○○平方公尺時，三十六公分應增加為六十公分",
+    "confidence": 0.6,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "other"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "其他建築物（住宅除外）出入口每處寬度不得小於一‧二公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1"
+     ]
+    },
+    "target": "exit.height_mm",
+    "operator": ">=",
+    "threshold": 1800,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "高度不得小於一．八公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-HEIGHT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "other"
+     ]
+    },
+    "target": "exit.height_mm",
+    "operator": ">=",
+    "threshold": 1800,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "高度不得小於一．八公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "90": [
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "exit.on_refuge_floor_to_outdoors"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "直通樓梯於避難層開向屋外之出入口，寬度不得小於一‧二公尺",
+    "confidence": 0.92,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-HEIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "exit.on_refuge_floor_to_outdoors"
+     ]
+    },
+    "target": "exit.height_mm",
+    "operator": ">=",
+    "threshold": 1800,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "直通樓梯於避難層開向屋外之出入口，高度不得小於一‧八公尺",
+    "confidence": 0.92,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-COUNT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H-1"
+     ],
+     "conditions": [
+      "building.height_above_six",
+      "floor_area_above_500_sqm"
+     ]
+    },
+    "target": "exit.count",
+    "operator": ">=",
+    "threshold": 2,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "應在避難層之適當位置，開設二處以上不同方向之出入口",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-ACCESS-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {},
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "除其直通樓梯於避難層之出入口直接開向道路或避難用通路者外",
+    "confidence": 0.3,
+    "uncertain_fields": [
+     "exit.access_conditions"
+    ],
+    "review_status": "review_required",
+    "notes": "此條文為適用條件，不符合抽取要求。"
+   }
+  ],
+  "91": [
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 1700,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "其自觀眾席開向二側及後側走廊之出入口，不得小於觀眾席樓地板合計面積每十平方公尺寬十七公分之計算值。",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "B-1",
+      "B-2",
+      "D-1",
+      "D-2"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 2700,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "地面層以上各樓層之出入口不得小於各該樓層樓地板面積每一○○平方公尺寬二十七公分計算值；地面層以下之樓層，二十七公分應增為三十六公分。",
+    "confidence": 0.8,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "exit.on_refuge_floor_to_outdoors"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "前二款規定每處出入口寬度，不得小於一‧二公尺。",
+    "confidence": 0.92,
+    "uncertain_fields": [],
+    "review_status": "draft"
+   }
+  ],
+  "92": [
+   {
+    "rule_id": "BTR-FIRE-CORRIDOR-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "D-3",
+      "D-4",
+      "D-5",
+      "F-1"
+     ],
+     "conditions": [
+      "floor_area_above_200_sqm",
+      "floor_area_below_200_sqm"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 2400,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_usage"
+    ],
+    "source_quote": "建築物使用類組為Ｄ－３、Ｄ－４、Ｄ－５組供教室使用部分，走廊寬度依其規定：二‧四○公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-CORRIDOR-WIDTH-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "F-1"
+     ],
+     "conditions": [
+      "floor_area_above_200_sqm",
+      "floor_area_below_200_sqm"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 1600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_usage"
+    ],
+    "source_quote": "建築物使用類組為Ｆ–１組，走廊寬度依其規定：一‧六○公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-CORRIDOR-WIDTH-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "other_buildings"
+     ],
+     "conditions": [
+      "floor_area_above_200_sqm",
+      "floor_area_below_200_sqm"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 1600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_usage"
+    ],
+    "source_quote": "其他建築物：同一樓層內之居室樓地板面積在二百平方公尺以上，走廊寬度依其規定：一‧六○公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-CORRIDOR-WIDTH-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "other_buildings"
+     ],
+     "conditions": [
+      "floor_area_below_200_sqm"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "corridor_usage"
+    ],
+    "source_quote": "其他建築物：同一樓層內之居室樓地板面積未滿二百平方公尺，走廊寬度依其規定：一‧二○公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-CORRIDOR-WIDTH-005",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1"
+     ],
+     "conditions": [
+      "auditorium_area_below_300_sqm",
+      "auditorium_area_above_300_sqm"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "auditorium_area"
+    ],
+    "source_quote": "觀眾席樓地板面積三○○平方公尺以下者，走廊寬度不得小於一‧二公尺",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-CORRIDOR-WIDTH-006",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1"
+     ],
+     "conditions": [
+      "auditorium_area_above_300_sqm"
+     ]
+    },
+    "target": "corridor.width_mm",
+    "operator": ">",
+    "threshold": 0,
+    "unit": "cm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "auditorium_area"
+    ],
+    "source_quote": "超過三○○平方公尺者，每增加六十平方公尺應增加寬度十公分",
+    "confidence": 0.7,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文涉及計算公式，需進一步確認具體門檻。"
+   }
+  ],
+  "93": [
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A類",
+      "B-1",
+      "B-2",
+      "B-3",
+      "D-1"
+     ],
+     "conditions": []
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 30,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "建築物用途類組為Ａ類、Ｂ－１、Ｂ－２、Ｂ－３及Ｄ－１組者，不得超過三十公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "C類"
+     ],
+     "conditions": [
+      "有現場觀眾之電視攝影場"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 30,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "建築物用途類組為Ｃ類者，除有現場觀眾之電視攝影場不得超過三十公尺外，不得超過七十公尺。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "C類"
+     ],
+     "conditions": [
+      "無現場觀眾之電視攝影場"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 70,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "建築物用途類組為Ｃ類者，除有現場觀眾之電視攝影場不得超過三十公尺外，不得超過七十公尺。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-004",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "前目規定以外用途之建築物"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 50,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "前目規定以外用途之建築物不得超過五十公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-005",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "建築物第十五層以上之樓層"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 20,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "建築物第十五層以上之樓層依其使用應將前二目規定為三十公尺者減為二十公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-006",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "集合住宅"
+     ],
+     "conditions": [
+      "採取複層式構造者"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 40,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "集合住宅採取複層式構造者，其自無出入口之樓層居室任一點至直通樓梯之步行距離不得超過四十公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-007",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "非防火構造或非使用不燃材料所建造之建築物"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 30,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "walking_distance_calculation"
+    ],
+    "source_quote": "非防火構造或非使用不燃材料所建造之建築物，不論任何用途，應將本款所規定之步行距離減為三十公尺以下。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "94": [
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "exit.on_refuge_floor_to_outdoors"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": null,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "避難層自樓梯口至屋外出入口之步行距離不得超過前條規定。",
+    "confidence": 0.3,
+    "uncertain_fields": [
+     "threshold"
+    ],
+    "review_status": "review_required",
+    "notes": "條文中未明示具體的步行距離門檻。"
+   }
+  ],
+  "95": [
+   {
+    "rule_id": "BTR-EVAC-STAIR-COUNT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height_above_eight_floors"
+     ]
+    },
+    "target": "stair.count",
+    "operator": ">=",
+    "threshold": 2,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "八層以上之樓層及下列建築物，應自各該層設置二座以上之直通樓梯達避難層或地面",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "F-1",
+      "H-1",
+      "B-4",
+      "residential"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 240,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "建築物使用類組為 H-1、B-4 組及供集合住宅使用，且該樓層之樓地板面積超過二四○平方公尺者",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-AREA-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "F-1",
+      "H-1",
+      "B-4",
+      "residential"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 100,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "建築物使用類組為 F-1 組樓層，其病房之樓地板面積超過一○○平方公尺者",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-AREA-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "F-1",
+      "H-1",
+      "B-4",
+      "residential"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": 400,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "供前三目以外用途之使用，其樓地板面積在避難層直上層超過四○○平方公尺，其他任一層超過二四○平方公尺者",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-WALKING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height_above_eight_floors"
+     ]
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": null,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "前項建築物之樓面居室任一點至二座以上樓梯之步行路徑重複部分之長度不得大於本編第九十三條規定之最大容許步行距離二分之一",
+    "confidence": 0.4,
+    "uncertain_fields": [
+     "max_allowed_walking_distance"
+    ],
+    "review_status": "review_required",
+    "notes": "最大容許步行距離需依第93條規定確認"
+   }
+  ],
+  "96-1": [
+   {
+    "rule_id": "BTR-BUILDING-FIRE-STRUCTURE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1項",
+    "version": "2026-02-23",
+    "extractable": false,
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "三層以上，五層以下防火構造之建築物，符合下列情形之一者，得免受前條第一項第一款限制：",
+    "confidence": 0.2,
+    "uncertain_fields": [
+     "building_use"
+    ],
+    "review_status": "review_required",
+    "notes": "條文為適用條件，無單一門檻。"
+   }
+  ],
+  "96": [
+   {
+    "rule_id": "BTR-EVAC-STAIR-WALKING-DISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "93",
+    "article_ref": "第93條",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "evac.walking_distance_m",
+    "operator": "<=",
+    "threshold": 30,
+    "unit": "m",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "stair_location"
+    ],
+    "source_quote": "自樓面居室之任一點至安全梯口之步行距離應合於本編第九十三條規定",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-COUNT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "93",
+    "article_ref": "第93條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height.3_to_5_floors"
+     ]
+    },
+    "target": "stair.count",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "stair_design"
+    ],
+    "source_quote": "通達三層以上，五層以下之各樓層，直通樓梯應至少有一座為安全梯",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-COUNT-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "93",
+    "article_ref": "第93條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height.6_to_14_floors"
+     ]
+    },
+    "target": "stair.count",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "stair_design"
+    ],
+    "source_quote": "通達六層以上，十四層以下或通達地下二層之各樓層，應設置安全梯",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-COUNT-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "93",
+    "article_ref": "第93條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "building.height.15_floors_or_more"
+     ]
+    },
+    "target": "stair.count",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "stair_design"
+    ],
+    "source_quote": "通達十五層以上或地下三層以下之各樓層，應設置戶外安全梯或特別安全梯",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-STAIR-FIRE-RESISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "93",
+    "article_ref": "第93條",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "stair.fire_resistance_time",
+    "operator": ">=",
+    "threshold": 30,
+    "unit": "min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "stair_material"
+    ],
+    "source_quote": "直通樓梯之構造應具有半小時以上防火時效",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "97-1": [
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "前條所定特別安全梯不得經由他座特別安全梯之排煙室或陽臺進入。",
+    "confidence": 0.3,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "條文為禁止性規定，無單一門檻可抽取。"
+   }
+  ],
+  "97": [
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-DOOR-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 900,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "exit_geometry"
+    ],
+    "source_quote": "其寬度不得小於九十公分",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-DOOR-FIRE-DURATION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_door.fire_duration",
+    "operator": ">=",
+    "threshold": 60,
+    "unit": "min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_door_specifications"
+    ],
+    "source_quote": "應裝設具有一小時以上防火時效之防火門",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-DOOR-HEAT-RESISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_door.heat_resistance",
+    "operator": ">=",
+    "threshold": 30,
+    "unit": "min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_door_specifications"
+    ],
+    "source_quote": "具有半小時以上阻熱性之防火門",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-OUTDOOR-DOOR-FIRE-DURATION-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_door.fire_duration",
+    "operator": ">=",
+    "threshold": 60,
+    "unit": "min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_door_specifications"
+    ],
+    "source_quote": "應裝設具有一小時以上防火時效且具有半小時以上阻熱性之防火門",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-OUTDOOR-DOOR-HEAT-RESISTANCE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "fire_door.heat_resistance",
+    "operator": ">=",
+    "threshold": 30,
+    "unit": "min",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "fire_door_specifications"
+    ],
+    "source_quote": "具有半小時以上阻熱性之防火門",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-OUTDOOR-OPENING-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": "opening.area_sqm",
+    "operator": ">=",
+    "threshold": 2,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "opening_specifications"
+    ],
+    "source_quote": "對外開口面積（非屬開設窗戶部分）應在二平方公尺以上",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-EMERGENCY-POWER-LIGHT-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "安全梯間應設有緊急電源之照明設備",
+    "confidence": 0.3,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   },
+   {
+    "rule_id": "BTR-FIRE-ESCAPE-OUTDOOR-DOOR-THRESHOLD-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {
+     "building_use": [],
+     "conditions": []
+    },
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "並不得設置門檻",
+    "confidence": 0.3,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無單一門檻。"
+   }
+  ],
+  "98": [
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "商場"
+     ],
+     "conditions": [
+      "exit.not_on_refuge_floor"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 600,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "floor_area"
+    ],
+    "source_quote": "供商場使用者，以該建築物各層中任一樓層（不包括避難層）商場之最大樓地板面積每一○○平方公尺寬六十公分之計算值",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-002",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第2款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1組"
+     ],
+     "conditions": []
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 100,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "audience_seating_area"
+    ],
+    "source_quote": "建築物用途類組為Ａ－１組者，按觀眾席面積每十平方公尺寬十公分之計算值",
+    "confidence": 0.6,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "計算值依據不明確，需進一步確認具體數值。"
+   },
+   {
+    "rule_id": "BTR-EVAC-EXIT-WIDTH-003",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": false,
+    "scope": {},
+    "target": null,
+    "operator": null,
+    "threshold": null,
+    "unit": null,
+    "severity": null,
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "一幢建築物於不同之樓層供二種不同使用，直通樓梯總寬度應逐層核算，以使用較嚴（最嚴）之樓層為計算標準。但距離避難層遠端之樓層所核算之總寬度小於近端之樓層總寬度者，得分層核算直通樓梯總寬度，且核算後距避難層近端樓層之總寬度不得小於遠端樓層之總寬度。同一樓層供二種以上不同使用，該樓層之直通樓梯寬度應依前二款規定分別計算後合計之。",
+    "confidence": 0.2,
+    "uncertain_fields": [],
+    "review_status": "review_required",
+    "notes": "此條文為程序性規定，無明確單一門檻。"
+   }
+  ],
+  "99-1": [
+   {
+    "rule_id": "BTR-FIRE-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "not_refuge_floor"
+     ]
+    },
+    "target": "floor.area_sqm",
+    "operator": ">=",
+    "threshold": null,
+    "unit": null,
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "區劃之樓地板面積不得小於同樓層另一區劃樓地板面積之三分之一。",
+    "confidence": 0.4,
+    "uncertain_fields": [
+     "threshold"
+    ],
+    "review_status": "review_required",
+    "notes": "條文中提到的面積比較未明確給出具體數值，需進一步確認。"
+   },
+   {
+    "rule_id": "BTR-FIRE-EXIT-WIDTH-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [],
+     "conditions": [
+      "not_refuge_floor"
+     ]
+    },
+    "target": "exit.width_mm",
+    "operator": ">=",
+    "threshold": 1200,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [],
+    "source_quote": "自一區劃至同樓層另一區劃所需經過之出入口，寬度應為一百二十公分以上。",
+    "confidence": 0.92,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ],
+  "99": [
+   {
+    "rule_id": "BTR-EVAC-ROOF-PLATFORM-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "B-1",
+      "B-2"
+     ],
+     "conditions": [
+      "building_height_above_five_floors"
+     ]
+    },
+    "target": "roof_platform.area_sqm",
+    "operator": ">=",
+    "threshold": 250,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "roof_platform_area"
+    ],
+    "source_quote": "屋頂避難平臺應設置於五層以上之樓層，其面積合計不得小於該棟建築物五層以上最大樓地板面積二分之一。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-ROOF-PLATFORM-SIDE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "B-1",
+      "B-2"
+     ],
+     "conditions": [
+      "building_height_above_five_floors"
+     ]
+    },
+    "target": "roof_platform.side_length_mm",
+    "operator": ">=",
+    "threshold": 6000,
+    "unit": "mm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "roof_platform_side_length"
+    ],
+    "source_quote": "屋頂避難平臺任一邊邊長不得小於六公尺。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-ROOF-PLATFORM-AREA-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第1款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "B-1",
+      "B-2"
+     ],
+     "conditions": [
+      "building_height_above_five_floors"
+     ]
+    },
+    "target": "roof_platform.area_sqm",
+    "operator": ">=",
+    "threshold": 200,
+    "unit": "sqm",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "roof_platform_area"
+    ],
+    "source_quote": "分層設置時，各處面積均不得小於二百平方公尺。",
+    "confidence": 0.85,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-ROOF-PLATFORM-FIRE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第3款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "B-1",
+      "B-2"
+     ],
+     "conditions": [
+      "building_height_above_five_floors"
+     ]
+    },
+    "target": "roof_platform.fire_resistance_hours",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "hours",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "roof_platform_fire_resistance"
+    ],
+    "source_quote": "屋頂避難平臺之樓地板至少應具有一小時以上之防火時效。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-ROOF-WALL-FIRE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "B-1",
+      "B-2"
+     ],
+     "conditions": [
+      "building_height_above_five_floors"
+     ]
+    },
+    "target": "roof_wall.fire_resistance_hours",
+    "operator": ">=",
+    "threshold": 1,
+    "unit": "hours",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "roof_wall_fire_resistance"
+    ],
+    "source_quote": "與屋頂避難平臺連接之外牆應具有一小時以上防火時效。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   },
+   {
+    "rule_id": "BTR-EVAC-ROOF-DOOR-WINDOW-FIRE-001",
+    "law_code": "D0070115",
+    "law_name": "建築技術規則建築設計施工編",
+    "article": "90",
+    "article_ref": "第90條第4款",
+    "version": "2026-02-23",
+    "extractable": true,
+    "scope": {
+     "building_use": [
+      "A-1",
+      "B-1",
+      "B-2"
+     ],
+     "conditions": [
+      "building_height_above_five_floors"
+     ]
+    },
+    "target": "roof_door_window.fire_resistance_hours",
+    "operator": ">=",
+    "threshold": 0.5,
+    "unit": "hours",
+    "severity": "high",
+    "exceptions": [],
+    "evidence_required": [
+     "roof_door_window_fire_resistance"
+    ],
+    "source_quote": "開設之門窗應具有半小時以上防火時效。",
+    "confidence": 0.9,
+    "uncertain_fields": [],
+    "review_status": "draft",
+    "notes": null
+   }
+  ]
+ }
+}
