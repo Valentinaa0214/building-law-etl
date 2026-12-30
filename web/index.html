@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逃生法規審圖桌</title>
+<meta name="claude:search" content="台灣建築技術規則第89至95條的互動合規檢查。調整用途、樓層、走廊寬度、步行距離等數值，平面圖會跟著變，不合格處以紅筆圈出並附法條原文。Building code compliance checker with a live floor plan.">
+<meta name="description" content="調整樓層條件，即時檢查是否符合建築技術規則的走廊、出入口、步行距離與樓梯規定，每個結論都附法條原文。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--desk:light-dark(#0b6b3a,#08331e);--ondesk:#fff;
+--paper:light-dark(#fff,#151b18);--ink:light-dark(#16211b,#e9efeb);--soft:light-dark(#55625b,#a3b0a9);
+--line:light-dark(#d5dcd8,#33403a);--room:light-dark(#eef2f0,#1f2824);
+--red:light-dark(#cf1f1a,#ff7a70);--amber:light-dark(#8a5a00,#f0b94a);--ok:light-dark(#0b6b3a,#63c98e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding-inline:20px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--desk);color:var(--ondesk);padding-block:22px 18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+h1{margin:0;font-weight:900;font-size:clamp(28px,4.2vw,42px);line-height:1.1}
+header p{margin:6px 0 0;max-width:34em}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{min-height:44px;padding:0 16px;border:1px solid #ffffff8c;background:none;color:#fff;font:inherit;font-size:15px;font-weight:500;line-height:1;border-radius:3px;cursor:pointer}
+.presets button:hover{background:#ffffff1f}
+.presets button[aria-pressed=true]{background:#fff;color:#0b5a31;border-color:#fff}
+</style>
+<header><div class="wrap">
+  <div><h1>逃生法規審圖桌</h1>
+  <p>改變這層樓的尺寸與用途，看它是否符合《建築技術規則》的逃生規定。不合格處會用紅筆圈起來。</p></div>
+  <div class="presets" id="presets" role="group" aria-label="範例"></div>
+</div></header>
+
+<style>
+main{display:grid;grid-template:"plan res" auto "form res" 1fr/minmax(0,1.55fr) minmax(0,1fr);gap:18px 28px;padding-block:24px 40px;align-items:start}
+.plan{grid-area:plan}form{grid-area:form}.res{grid-area:res}
+@media(max-width:900px){main{grid-template:"plan" "res" "form"/minmax(0,1fr)}}
+#plan{display:block;width:100%;height:auto;overflow:visible}
+#plan text{font-family:"Noto Sans TC",sans-serif;fill:var(--ink)}
+#plan .pen{font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-weight:700;fill:var(--red)}
+#plan .penq{font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-weight:700;fill:var(--amber)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px;padding-top:18px;border-top:2px solid var(--ink)}
+.f label,.f .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.f output{font-weight:700;font-variant-numeric:tabular-nums}
+.f input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--desk);cursor:pointer}
+.f select{width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:3px}
+.c label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.c input{width:20px;height:20px;accent-color:var(--desk);flex:none}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+<div class="plan"><svg id="plan" role="img" aria-label="樓層平面示意圖"></svg></div>
+  <form id="form" aria-label="樓層條件">
+    <div class="f"><label for="use">用途</label><select id="use"></select></div>
+    <div class="f"><label for="floor">樓層 <output id="floor-o"></output></label><input type="range" id="floor" min="-2" max="25"></div>
+    <div class="f" data-show="ground"><label for="kind">出入口類型</label><select id="kind"><option value="building_to_outdoor">建築物的大門</option><option value="stair_to_outdoor">直通樓梯的出口</option></select></div>
+    <div class="f"><label for="exit">出入口寬度 <output id="exit-o"></output></label><input type="range" id="exit" min="800" max="2600" step="50"></div>
+    <div class="f"><label for="corridor">走廊寬度 <output id="corridor-o"></output></label><input type="range" id="corridor" min="900" max="2800" step="50"></div>
+    <div class="f" data-show="upper"><label for="walk">最遠步行距離 <output id="walk-o"></output></label><input type="range" id="walk" min="10" max="80"></div>
+    <div class="f" data-show="upper"><label for="stairs">直通樓梯 <output id="stairs-o"></output></label><input type="range" id="stairs" min="1" max="3"></div>
+    <div class="f"><label for="area">該層樓地板面積 <output id="area-o"></output></label><input type="range" id="area" min="60" max="1500" step="20"></div>
+    <div class="f"><label for="room">該層居室面積 <output id="room-o"></output></label><input type="range" id="room" min="20" max="1200" step="20"></div>
+    <div class="f" data-show="F-1"><label for="ward">病房面積 <output id="ward-o"></output></label><input type="range" id="ward" min="0" max="600" step="10"></div>
+    <div class="f" data-show="C I"><label for="total">建築總樓層 <output id="total-o"></output></label><input type="range" id="total" min="1" max="25"></div>
+    <div class="f"><label for="fire">防火構造或不燃材料</label><select id="fire"><option value="yes">是</option><option value="no">不是</option><option value="">不確定</option></select></div>
+    <div class="c"><label for="both"><input type="checkbox" id="both">走廊兩側都有居室</label></div>
+    <div class="c" data-show="D-3 D-4 D-5"><label for="classroom"><input type="checkbox" id="classroom">供教室使用</label></div>
+    <div class="c" data-show="C"><label for="studio"><input type="checkbox" id="studio">有現場觀眾的電視攝影場</label></div>
+    <div class="c" data-show="collective"><label for="duplex"><input type="checkbox" id="duplex">複層住宅內沒有出入口的樓層</label></div>
+  </form>
+
+<style>
+#sum{margin:0 0 4px;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2}
+#sum.fail{color:var(--red)}#sum.needs_review{color:var(--amber)}#sum.pass{color:var(--ok)}
+#res article{border-top:1px solid var(--line);padding-block:14px}
+#res h3{margin:0;font-size:17px;line-height:1.4}
+#res p{margin:4px 0 0}
+#res .fail h3,#res .fail .v{color:var(--red)}#res .needs_review h3{color:var(--amber)}
+#res .v{font-weight:700}
+#res blockquote{margin:8px 0 0;padding:0;color:var(--soft);font-size:15px}
+#res .ref{font-size:14px;color:var(--soft)}
+#res details{border-top:1px solid var(--line)}
+#res summary{padding-block:12px;min-height:44px;cursor:pointer;font-weight:500;color:var(--ok)}
+#res li{margin-bottom:6px}#res ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+</style>
+<section class="res" aria-label="檢查結果">
+  <p id="sum" aria-live="polite" aria-atomic="true"></p>
+  <div id="res"></div>
+</section>
+</main>
+
+<style>
+.about{border-top:2px solid var(--ink);padding-block:28px 40px}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px}
+.about h2{margin:0 0 8px;font-size:20px}
+.about p,.about ul{margin:0 0 10px;font-size:15px}.about ul{padding-left:20px}
+</style>
+<section class="about"><div class="wrap">
+  <div><h2>結論怎麼來的</h2>
+    <p>判定由 <span id="n"></span> 條規則逐條計算，過程不使用 AI，同樣的輸入永遠得到同樣的結果。每條規則的引文都逐字比對過法條原文。</p>
+    <p>資料不足時，只有在缺的資料會改變結論時，才標成「需人工確認」。把防火構造改成「不確定」就能看到。</p></div>
+  <div><h2>這裡沒有檢查</h2><ul id="nc"></ul></div>
+  <div><h2>使用限制</h2>
+    <p>僅供展示，不構成法規審查意見。平面圖是示意，不按比例。法規版本：<span id="ver"></span>。</p>
+    <p><a href="https://github.com/Valentinaa0214/building-law-etl">原始碼與評測結果（GitHub）</a></p>
+    <p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0070115">建築技術規則建築設計施工編（全國法規資料庫）</a></p></div>
+</div></section>
+
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
