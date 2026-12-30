@@ -1,111 +1,60 @@
 #!/usr/bin/env python3
-"""評測：抽取結果 vs gold 標註（欄位 exact match + review_status 約束）。"""
+"""門檻抽取評測 CLI。
+
+用法：
+    python etl.py --law D0070115            # 先產生條文 JSON（離線）
+    python eval_extract.py                  # naive 與 heuristic
+    python eval_extract.py --provider openai  # 需要 OPENAI_API_KEY
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
 import sys
-from collections import defaultdict
 
-
-CORE_FIELDS = ["extractable", "target", "operator", "threshold", "unit", "review_status"]
-
-
-def _index_by_article(rules: list[dict]) -> dict[str, list[dict]]:
-    idx: dict[str, list[dict]] = defaultdict(list)
-    for r in rules:
-        idx[str(r.get("article"))].append(r)
-    return idx
-
-
-def _best_match(gold: dict, cands: list[dict]) -> dict | None:
-    if not cands:
-        return None
-    # 優先同 target；否則第一筆
-    for c in cands:
-        if gold.get("target") and c.get("target") == gold.get("target"):
-            return c
-    return cands[0]
-
-
-def evaluate(pred_rules: list[dict], gold_rules: list[dict]) -> dict:
-    by_art = _index_by_article(pred_rules)
-    field_hits = {f: 0 for f in CORE_FIELDS}
-    field_total = {f: 0 for f in CORE_FIELDS}
-    article_ok = 0
-    rows = []
-
-    for g in gold_rules:
-        art = str(g["article"])
-        pred = _best_match(g, by_art.get(art, []))
-        row = {"article": art, "gold_rule_id": g.get("rule_id"), "matched": pred is not None}
-        if pred is None:
-            rows.append(row)
-            continue
-        all_ok = True
-        for f in CORE_FIELDS:
-            # gold 若省略某欄，不計入
-            if f not in g:
-                continue
-            field_total[f] += 1
-            gv, pv = g.get(f), pred.get(f)
-            # threshold 數值容差
-            ok = gv == pv
-            if f == "threshold" and isinstance(gv, (int, float)) and isinstance(pv, (int, float)):
-                ok = abs(float(gv) - float(pv)) < 1e-6
-            if ok:
-                field_hits[f] += 1
-            else:
-                all_ok = False
-            row[f] = {"gold": gv, "pred": pv, "ok": ok}
-        if all_ok:
-            article_ok += 1
-        rows.append(row)
-
-    n = len(gold_rules) or 1
-    field_acc = {
-        f: (field_hits[f] / field_total[f] if field_total[f] else None) for f in CORE_FIELDS
-    }
-    return {
-        "gold_count": len(gold_rules),
-        "pred_count": len(pred_rules),
-        "article_exact_match": article_ok / n,
-        "field_accuracy": field_acc,
-        "rows": rows,
-    }
+from law_etl.extract_eval import naive_baseline, score
+from law_etl.rule_extract import extract_article
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser()
-    p.add_argument("--pred", required=True, help="extract_rules 輸出 JSON")
-    p.add_argument("--gold", required=True, help="gold 標註 JSON")
-    p.add_argument("--out", default="")
+    p = argparse.ArgumentParser(description="評測條文門檻抽取")
+    p.add_argument("--law-json", default="data/output/D0070115.json")
+    p.add_argument("--gold", default="data/gold/requirements_gold_v1.json")
+    p.add_argument("--provider", action="append", choices=["naive", "heuristic", "openai"])
+    p.add_argument("--errors", action="store_true", help="列出每一筆漏抽與誤抽")
+    p.add_argument("--out", default="", help="把完整結果寫成 JSON")
     args = p.parse_args(argv)
 
-    with open(args.pred, encoding="utf-8") as f:
-        pred = json.load(f)
+    with open(args.law_json, encoding="utf-8") as f:
+        law = json.load(f)
     with open(args.gold, encoding="utf-8") as f:
         gold = json.load(f)
+    if law["amend_date"] != gold["law_version"]:
+        print(f"警告：法規版本 {law['amend_date']} 與 gold 版本 {gold['law_version']} 不同", file=sys.stderr)
+    articles = {a["flno"]: a for a in law["articles"]}
 
-    pred_rules = pred["rules"] if isinstance(pred, dict) and "rules" in pred else pred
-    gold_rules = gold["rules"] if isinstance(gold, dict) and "rules" in gold else gold
-
-    report = evaluate(pred_rules, gold_rules)
-    summary = {
-        "gold_count": report["gold_count"],
-        "pred_count": report["pred_count"],
-        "article_exact_match": round(report["article_exact_match"], 3),
-        "field_accuracy": {
-            k: (round(v, 3) if v is not None else None)
-            for k, v in report["field_accuracy"].items()
-        },
+    extractors = {
+        "naive": naive_baseline,
+        "heuristic": lambda a: extract_article(law, a),
+        "openai": lambda a: extract_article(law, a, provider="openai", fallback=False),
     }
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    report: dict = {}
+    print(f"{'split':<6}{'provider':<11}{'P':>7}{'R':>7}{'F1':>7}{'全對條文':>8}{'引文逐字':>8}")
+    for split, data in gold["splits"].items():
+        for name in args.provider or ["naive", "heuristic"]:
+            r = score(data, articles, extractors[name])
+            report.setdefault(split, {})[name] = r
+            print(f"{split:<6}{name:<11}{r['precision']:>7.2f}{r['recall']:>7.2f}{r['f1']:>7.2f}"
+                  f"{r['article_exact_match']:>10.0%}{r['verbatim_quote_rate']:>11.0%}")
+            if args.errors:
+                for e in r["errors"]:
+                    op, value, unit = e["key"]
+                    kind = "漏抽" if e["type"] == "missed" else "誤抽"
+                    print(f"      第{e['article']}條 {kind} {op} {value:g} {unit}")
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
-        print(f"wrote {args.out}")
     return 0
 
 

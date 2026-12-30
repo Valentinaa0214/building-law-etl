@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import json
 
-from law_etl.rule_extract import (
-    extract_article,
-    extract_heuristic,
-    article_plain_text,
-    normalize_llm_rules,
-)
+import jsonschema
+import pytest
+
+from law_etl import rule_extract
+from law_etl.extract_eval import score
+from law_etl.grounding import article_text, is_verbatim
+from law_etl.heuristic import extract_requirements, parse_number
+from law_etl.review import apply_review_decisions, rules_to_review_rows
+from law_etl.rule_extract import extract_article, extract_law, normalize_llm_rules
 from law_etl.rule_schema import validate_rule, validate_rules
-from law_etl.review import rules_to_review_rows, apply_review_decisions
 
 
 def _mini_law():
@@ -56,32 +58,68 @@ def test_uncertain_forces_review_required():
     assert any(e["issue"] == "must_be_review_required_when_uncertain" for e in errs)
 
 
-def test_heuristic_exit_width():
-    law = _mini_law()
-    article = {
-        "flno": "90",
-        "chapter": "第四章",
-        "section": "第一節",
-        "paragraphs": [
-            {
-                "no": 1,
-                "text": "直通樓梯於避難層開向屋外之出入口，應依左列規定：",
-                "subparagraphs": [
-                    {
-                        "label": "二",
-                        "text": "直通樓梯於避難層開向屋外之出入口，寬度不得小於一‧二公尺，高度不得小於一‧八公尺。",
-                        "items": [],
-                    }
-                ],
-            }
-        ],
-    }
-    rules = extract_heuristic(law, article)
-    assert validate_rules(rules) == []
-    widths = [r for r in rules if r["target"] == "exit.width_mm"]
-    heights = [r for r in rules if r["target"] == "exit.height_mm"]
-    assert widths and widths[0]["threshold"] == 1200 and widths[0]["operator"] == ">="
-    assert heights and heights[0]["threshold"] == 1800
+def _article(text, flno="1"):
+    paragraphs = [{"no": 1, "text": text, "subparagraphs": []}]
+    return {"flno": flno, "chapter": "", "section": "", "paragraphs": paragraphs}
+
+
+def _keys(text):
+    return [(r.target, r.operator, r.threshold, r.unit) for r in extract_requirements(text)]
+
+
+def test_requirements_before_and_after_the_number():
+    assert _keys("出入口寬度不得小於一‧二公尺，高度不得小於一‧八公尺。") == [
+        ("exit.width_mm", ">=", 1200, "mm"), ("exit.height_mm", ">=", 1800, "mm"),
+    ]
+    assert _keys("走廊寬度應為一‧六公尺以上。") == [("corridor.width_mm", ">=", 1600, "mm")]
+
+
+def test_conditions_and_formulas_are_not_requirements():
+    assert _keys("樓地板面積超過五百平方公尺者，應設置排煙設備。") == []
+    assert _keys("寬度不得小於每一○○平方公尺寬三十六公分之計算值。") == []
+
+
+def test_one_stair_is_not_extracted_as_two(articles):
+    counts = [r for r in extract_requirements(article_text(articles["93"])) if r.unit == "count"]
+    assert [(r.operator, r.threshold) for r in counts] == [(">=", 1)]
+
+
+@pytest.mark.parametrize("raw, value", [
+    ("一‧二", 1.2), ("一．八", 1.8), ("一點四零", 1.4), ("五○○", 500),
+    ("十五", 15), ("二百", 200), ("1.5", 1.5),
+])
+def test_parse_number(raw, value):
+    assert parse_number(raw) == value
+
+
+def test_ungrounded_llm_quote_is_flagged(monkeypatch):
+    fake = {"rule_id": "BTR-X", "extractable": True, "target": "exit.width_mm", "operator": ">=",
+            "threshold": 1200, "unit": "mm", "confidence": 0.9, "review_status": "draft",
+            "source_quote": "出入口寬度應大於 1.2 公尺"}
+    monkeypatch.setattr(rule_extract, "extract_openai", lambda law, article: [fake])
+    rule = extract_article(_mini_law(), _article("出入口寬度不得小於一‧二公尺。"), provider="openai")[0]
+    assert "source_quote" in rule["uncertain_fields"]
+    assert rule["review_status"] == "review_required"
+
+
+def test_llm_failure_falls_back_only_when_allowed(monkeypatch):
+    def boom(law, article):
+        raise RuntimeError("no key")
+
+    monkeypatch.setattr(rule_extract, "extract_openai", boom)
+    art = _article("出入口寬度不得小於一‧二公尺。")
+    rule = extract_article(_mini_law(), art, provider="openai")[0]
+    assert "provider" in rule["uncertain_fields"]
+    with pytest.raises(RuntimeError):
+        extract_article(_mini_law(), art, provider="openai", fallback=False)
+
+
+def test_every_draft_is_schema_valid(law):
+    with open("schemas/rule_spec_v0.json", encoding="utf-8") as f:
+        validator = jsonschema.Draft202012Validator(json.load(f))
+    rules = extract_law(law)["rules"]
+    assert len(rules) >= 389
+    assert [e.message for r in rules for e in validator.iter_errors(r)] == []
 
 
 def test_deleted_article_review_required():
@@ -122,25 +160,21 @@ def test_review_sheet_and_apply():
     assert updated[0]["review_status"] == "reviewed"
 
 
-def test_gold_has_at_least_20():
-    with open("data/gold/rule_extract_gold_v0.json", encoding="utf-8") as f:
+def test_gold_quotes_are_verbatim(articles):
+    with open("data/gold/requirements_gold_v1.json", encoding="utf-8") as f:
         gold = json.load(f)
-    assert len(gold["rules"]) >= 20
-    arts = {r["article"] for r in gold["rules"]}
-    assert len(arts) >= 20
+    for split in gold["splits"].values():
+        for item in split["articles"]:
+            for g in item["requirements"]:
+                assert is_verbatim(g["quote"], article_text(articles[item["article"]])), g
 
 
-def test_mvp_active_bundle():
-    with open("data/mvp/mvp_rules_active_v0.json", encoding="utf-8") as f:
-        bundle = json.load(f)
-    rules = bundle["rules"]
-    assert bundle["rule_count"] == len(rules) == 11
-    assert validate_rules(rules) == []
-    assert all(r["review_status"] == "active" for r in rules)
-    targets = {r["target"] for r in rules}
-    assert "exit.width_mm" in targets
-    assert "corridor.width_mm" in targets
-    assert "evac.walking_distance_m" in targets
+def test_extraction_scores_do_not_regress(law, articles):
+    with open("data/gold/requirements_gold_v1.json", encoding="utf-8") as f:
+        splits = json.load(f)["splits"]
+    result = {k: score(v, articles, lambda a: extract_article(law, a)) for k, v in splits.items()}
+    assert result["dev"]["f1"] >= 0.95
+    assert result["test"]["f1"] >= 0.84
 
 
 def test_normalize_llm_rules_forces_article_and_unit():
