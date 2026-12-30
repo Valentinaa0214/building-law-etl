@@ -1,0 +1,124 @@
+{
+  "description": "RAG QA 評測集 v0｜建築設計施工編 MVP §90–95。評估 retrieval citation 與 router 分類。",
+  "law_code": "D0070115",
+  "annotator": "黃蘭榛",
+  "annotated_at": "2026-09-04",
+  "default_flnos": ["90", "91", "92", "93", "95"],
+  "queries": [
+    {
+      "id": "QA-01",
+      "query": "走道淨寬規定是什麼？",
+      "expected_flnos": ["92"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-02",
+      "query": "避難層直通樓梯出入口寬度有什麼規定？",
+      "expected_flnos": ["90"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-03",
+      "query": "非避難層出入口最小寬度是多少？",
+      "expected_flnos": ["91"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-04",
+      "query": "B-2 用途建築物的逃生步行距離上限？",
+      "expected_flnos": ["93"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-05",
+      "query": "八層以上樓層需要幾座直通樓梯？",
+      "expected_flnos": ["95"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-06",
+      "query": "走廊兩側有居室時，走道寬度如何規定？",
+      "expected_flnos": ["92"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-07",
+      "query": "出入口淨高不得小於多少？",
+      "expected_flnos": ["90"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-08",
+      "query": "C 類建築物居室逃生距離上限是多少？",
+      "expected_flnos": ["93"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-09",
+      "query": "其他用途建築物逃生步行距離不得超過多少？",
+      "expected_flnos": ["93"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-10",
+      "query": "走廊地板高低差坡度有什麼限制？",
+      "expected_flnos": ["92"],
+      "route": "rag"
+    },
+    {
+      "id": "QA-11",
+      "query": "1500mm 走道寬度夠嗎？",
+      "expected_flnos": ["92"],
+      "route": "rule",
+      "context": {
+        "corridor_width_mm": 1500,
+        "corridor_both_sides_habitable": false,
+        "building_use": ["B-2"]
+      }
+    },
+    {
+      "id": "QA-12",
+      "query": "1100mm 出入口寬度是否符合規定？",
+      "expected_flnos": ["90"],
+      "route": "rule",
+      "context": {
+        "exit_width_mm": 1100,
+        "is_evacuation_floor": true,
+        "building_use": ["B-2"]
+      }
+    },
+    {
+      "id": "QA-13",
+      "query": "1500mm 走道夠嗎？依據哪一條？",
+      "expected_flnos": ["92"],
+      "route": "hybrid",
+      "context": {
+        "corridor_width_mm": 1500,
+        "corridor_both_sides_habitable": false,
+        "building_use": ["B-2"]
+      }
+    },
+    {
+      "id": "QA-14",
+      "query": "35 公尺逃生距離 B-2 建築合不合？",
+      "expected_flnos": ["93"],
+      "route": "rule",
+      "context": {
+        "evac_walking_distance_m": 35,
+        "is_evacuation_floor": false,
+        "building_use": ["B-2"]
+      }
+    },
+    {
+      "id": "QA-15",
+      "query": "十層建築只有一座直通樓梯可以嗎？",
+      "expected_flnos": ["95"],
+      "route": "rule",
+      "context": {
+        "floor_index": 10,
+        "stair_count": 1,
+        "building_use": ["B-2"]
+      }
+    }
+  ]
+}
