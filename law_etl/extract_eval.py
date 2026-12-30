@@ -38,15 +38,18 @@ def score(split: dict, articles: dict[str, dict], extract) -> dict:
     errors: list[dict] = []
     for item in split["articles"]:
         flno = item["article"]
-        rules = [r for r in extract(articles[flno]) if r.get("extractable")]
+        rules = [
+            r for r in extract(articles[flno])
+            if r.get("extractable") and isinstance(r.get("threshold"), (int, float))
+        ]
         text = article_text(articles[flno])
         quotes_n += len(rules)
-        quotes_ok += sum(is_verbatim(r["source_quote"], text) for r in rules)
+        quotes_ok += sum(is_verbatim(r.get("source_quote") or "", text) for r in rules)
 
         gold = {key_of(g["operator"], g["value"], g["unit"]): g for g in item["requirements"]}
         pred: dict[tuple, dict] = {}
         for r in rules:
-            pred.setdefault(key_of(r["operator"], r["threshold"], r["unit"]), r)
+            pred.setdefault(key_of(r.get("operator"), r["threshold"], r.get("unit")), r)
 
         hit = gold.keys() & pred.keys()
         tp += len(hit)
@@ -56,7 +59,7 @@ def score(split: dict, articles: dict[str, dict], extract) -> dict:
         for k in hit:
             if "target" in gold[k]:
                 target_n += 1
-                target_ok += gold[k]["target"] == pred[k]["target"]
+                target_ok += gold[k]["target"] == pred[k].get("target")
         errors += [{"article": flno, "type": "missed", "key": list(k)} for k in gold.keys() - pred.keys()]
         errors += [{"article": flno, "type": "spurious", "key": list(k)} for k in pred.keys() - gold.keys()]
 

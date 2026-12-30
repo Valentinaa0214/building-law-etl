@@ -4,7 +4,7 @@
 用法：
     python etl.py --law D0070115            # 先產生條文 JSON（離線）
     python eval_extract.py                  # naive 與 heuristic
-    python eval_extract.py --provider openai  # 需要 OPENAI_API_KEY
+    python eval_extract.py --provider openai  # 需要 OPENAI_API_KEY（可寫在 .env）
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import argparse
 import json
 import sys
 
+from law_etl.env import load_dotenv
 from law_etl.extract_eval import naive_baseline, score
 from law_etl.rule_extract import extract_article
 
@@ -25,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--errors", action="store_true", help="列出每一筆漏抽與誤抽")
     p.add_argument("--out", default="", help="把完整結果寫成 JSON")
     args = p.parse_args(argv)
+    load_dotenv()
 
     with open(args.law_json, encoding="utf-8") as f:
         law = json.load(f)
@@ -43,7 +45,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{'split':<6}{'provider':<11}{'P':>7}{'R':>7}{'F1':>7}{'全對條文':>8}{'引文逐字':>8}")
     for split, data in gold["splits"].items():
         for name in args.provider or ["naive", "heuristic"]:
-            r = score(data, articles, extractors[name])
+            try:
+                r = score(data, articles, extractors[name])
+            except (OSError, RuntimeError, ValueError) as exc:
+                print(f"{name} 執行失敗：{exc}", file=sys.stderr)
+                return 1
             report.setdefault(split, {})[name] = r
             print(f"{split:<6}{name:<11}{r['precision']:>7.2f}{r['recall']:>7.2f}{r['f1']:>7.2f}"
                   f"{r['article_exact_match']:>10.0%}{r['verbatim_quote_rate']:>11.0%}")

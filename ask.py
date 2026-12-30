@@ -13,9 +13,9 @@ import argparse
 import json
 import sys
 
+from law_etl.env import load_dotenv
 from law_etl.rule_engine import InputError
 from rag.copilot import ask
-from rag.index import load_dotenv
 
 
 def main(argv: list[str] | None = None) -> int:

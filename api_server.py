@@ -13,9 +13,9 @@ from typing import Any, Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from law_etl.env import load_dotenv
 from law_etl.rule_engine import InputError, check
 from rag.copilot import ask
-from rag.index import load_dotenv
 from rag.retrieve import retrieve
 
 app = FastAPI(

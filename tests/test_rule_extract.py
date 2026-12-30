@@ -114,6 +114,27 @@ def test_llm_failure_falls_back_only_when_allowed(monkeypatch):
         extract_article(_mini_law(), art, provider="openai", fallback=False)
 
 
+def test_eval_survives_messy_llm_output(monkeypatch, law, tmp_path, capsys):
+    import eval_extract
+
+    path = tmp_path / "law.json"
+    path.write_text(json.dumps(law, ensure_ascii=False), encoding="utf-8")
+    messy = [
+        {"extractable": True, "threshold": "約二公尺"},
+        {"extractable": True, "threshold": 1200, "unit": "mm"},
+    ]
+    monkeypatch.setattr(rule_extract, "extract_openai", lambda law, article: messy)
+    args = ["--law-json", str(path), "--provider", "openai"]
+    assert eval_extract.main(args) == 0
+
+    def no_key(law, article):
+        raise RuntimeError("OPENAI_API_KEY 未設定")
+
+    monkeypatch.setattr(rule_extract, "extract_openai", no_key)
+    assert eval_extract.main(args) == 1
+    assert "OPENAI_API_KEY 未設定" in capsys.readouterr().err
+
+
 def test_every_draft_is_schema_valid(law):
     with open("schemas/rule_spec_v0.json", encoding="utf-8") as f:
         validator = jsonschema.Draft202012Validator(json.load(f))

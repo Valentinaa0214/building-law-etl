@@ -9,6 +9,8 @@ from typing import Any
 
 import requests
 
+from law_etl.env import load_dotenv
+
 from .chunk import chunk_law
 
 logger = logging.getLogger("rag.index")
@@ -16,19 +18,6 @@ logger = logging.getLogger("rag.index")
 OPENAI_EMBED_URL = "https://api.openai.com/v1/embeddings"
 DEFAULT_EMBED_MODEL = "text-embedding-3-small"
 EMBED_BATCH_SIZE = 100
-
-
-def load_dotenv(base_dir: str = ".") -> None:
-    env_path = os.path.join(base_dir, ".env")
-    if not os.path.isfile(env_path):
-        return
-    with open(env_path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            key, value = line.split("=", 1)
-            os.environ.setdefault(key.strip(), value.strip())
 
 
 def _chunk_metadata(chunk: dict) -> dict[str, str | int]:
