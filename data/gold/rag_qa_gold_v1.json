@@ -1,0 +1,319 @@
+{
+  "description": "檢索、路由與合規問答評測集。dev 是第90–95條的問題；test 是其他條文的問題，用來檢查方法有沒有只對特定條文有效。",
+  "law_code": "D0070115",
+  "queries": [
+    {
+      "id": "QA-01",
+      "query": "走道淨寬規定是什麼？",
+      "expected_flnos": [
+        "92"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-02",
+      "query": "避難層直通樓梯出入口寬度有什麼規定？",
+      "expected_flnos": [
+        "90"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-03",
+      "query": "非避難層出入口最小寬度是多少？",
+      "expected_flnos": [
+        "91"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-04",
+      "query": "B-2 用途建築物的逃生步行距離上限？",
+      "expected_flnos": [
+        "93"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-05",
+      "query": "八層以上樓層需要幾座直通樓梯？",
+      "expected_flnos": [
+        "95"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-06",
+      "query": "走廊兩側有居室時，走道寬度如何規定？",
+      "expected_flnos": [
+        "92"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-07",
+      "query": "出入口淨高不得小於多少？",
+      "expected_flnos": [
+        "90",
+        "90-1"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-08",
+      "query": "C 類建築物居室逃生距離上限是多少？",
+      "expected_flnos": [
+        "93"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-09",
+      "query": "其他用途建築物逃生步行距離不得超過多少？",
+      "expected_flnos": [
+        "93"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-10",
+      "query": "走廊地板高低差坡度有什麼限制？",
+      "expected_flnos": [
+        "92"
+      ],
+      "route": "rag",
+      "split": "dev"
+    },
+    {
+      "id": "QA-11",
+      "query": "1500mm 走道寬度夠嗎？",
+      "expected_flnos": [
+        "92"
+      ],
+      "route": "rule",
+      "context": {
+        "corridor_width_mm": 1500,
+        "corridor_both_sides_habitable": false,
+        "building_use": [
+          "B-2"
+        ]
+      },
+      "split": "dev",
+      "expected_verdict": "pass"
+    },
+    {
+      "id": "QA-12",
+      "query": "1100mm 出入口寬度是否符合規定？",
+      "expected_flnos": [
+        "90"
+      ],
+      "route": "rule",
+      "context": {
+        "exit_width_mm": 1100,
+        "is_evacuation_floor": true,
+        "building_use": [
+          "B-2"
+        ],
+        "exit_kind": "stair_to_outdoor"
+      },
+      "split": "dev",
+      "expected_verdict": "fail"
+    },
+    {
+      "id": "QA-13",
+      "query": "1500mm 走道夠嗎？依據哪一條？",
+      "expected_flnos": [
+        "92"
+      ],
+      "route": "hybrid",
+      "context": {
+        "corridor_width_mm": 1500,
+        "corridor_both_sides_habitable": false,
+        "building_use": [
+          "B-2"
+        ]
+      },
+      "split": "dev",
+      "expected_verdict": "pass"
+    },
+    {
+      "id": "QA-14",
+      "query": "35 公尺逃生距離 B-2 建築合不合？",
+      "expected_flnos": [
+        "93"
+      ],
+      "route": "rule",
+      "context": {
+        "evac_walking_distance_m": 35,
+        "is_evacuation_floor": false,
+        "building_use": [
+          "B-2"
+        ]
+      },
+      "split": "dev",
+      "expected_verdict": "fail"
+    },
+    {
+      "id": "QA-15",
+      "query": "十層建築只有一座直通樓梯可以嗎？",
+      "expected_flnos": [
+        "95"
+      ],
+      "route": "rule",
+      "context": {
+        "floor_index": 10,
+        "stair_count": 1,
+        "building_use": [
+          "B-2"
+        ],
+        "is_evacuation_floor": false
+      },
+      "split": "dev",
+      "expected_verdict": "fail"
+    },
+    {
+      "id": "QT-01",
+      "query": "樓梯級高和級深的尺寸規定？",
+      "expected_flnos": [
+        "33"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-02",
+      "query": "樓梯扶手要設在哪裡、什麼情況要裝中間扶手？",
+      "expected_flnos": [
+        "36"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-03",
+      "query": "陽臺欄杆高度最少要多高？",
+      "expected_flnos": [
+        "38"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-04",
+      "query": "屋頂避難平台面積要多大？",
+      "expected_flnos": [
+        "99"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-05",
+      "query": "哪些建築物要設排煙設備？",
+      "expected_flnos": [
+        "100"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-06",
+      "query": "排煙口到任一點的水平距離上限？",
+      "expected_flnos": [
+        "101"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-07",
+      "query": "緊急進口要設在哪些樓層？",
+      "expected_flnos": [
+        "108"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-08",
+      "query": "緊急用升降機什麼情況要設置？",
+      "expected_flnos": [
+        "106"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-09",
+      "query": "地下通道寬度的規定？",
+      "expected_flnos": [
+        "183"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-10",
+      "query": "高層建築物的定義是幾公尺以上？",
+      "expected_flnos": [
+        "227"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-11",
+      "query": "居室採光面積要占多少比例？",
+      "expected_flnos": [
+        "41"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-12",
+      "query": "廚房通風開口面積規定？",
+      "expected_flnos": [
+        "43"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-13",
+      "query": "防火構造建築物主要構造的防火時效？",
+      "expected_flnos": [
+        "70"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-14",
+      "query": "安全梯的構造有哪些規定？",
+      "expected_flnos": [
+        "97"
+      ],
+      "route": "rag",
+      "split": "test"
+    },
+    {
+      "id": "QT-15",
+      "query": "防火區劃面積超過多少要區劃？",
+      "expected_flnos": [
+        "79"
+      ],
+      "route": "rag",
+      "split": "test"
+    }
+  ]
+}

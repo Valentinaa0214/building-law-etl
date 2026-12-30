@@ -7,7 +7,6 @@ import logging
 import os
 from typing import Any
 
-import chromadb
 import requests
 
 from .chunk import chunk_law
@@ -19,7 +18,7 @@ DEFAULT_EMBED_MODEL = "text-embedding-3-small"
 EMBED_BATCH_SIZE = 100
 
 
-def _maybe_load_dotenv(base_dir: str = ".") -> None:
+def load_dotenv(base_dir: str = ".") -> None:
     env_path = os.path.join(base_dir, ".env")
     if not os.path.isfile(env_path):
         return
@@ -82,7 +81,7 @@ def write_chunks_json(chunks: list[dict], path: str) -> None:
 
 def resolve_provider(provider: str, base_dir: str = ".") -> str:
     """auto：有 OPENAI_API_KEY 用 openai embedding，否則 local。"""
-    _maybe_load_dotenv(base_dir)
+    load_dotenv(base_dir)
     if provider == "auto":
         return "openai" if os.environ.get("OPENAI_API_KEY") else "local"
     return provider
@@ -97,6 +96,8 @@ def build_index(
     reset: bool = False,
 ) -> dict[str, Any]:
     """寫入 Chroma persistent index，回傳摘要統計。"""
+    import chromadb  # 選用依賴，只有語意檢索才需要
+
     os.makedirs(persist_dir, exist_ok=True)
     client = chromadb.PersistentClient(path=persist_dir)
 
@@ -161,7 +162,7 @@ def index_law_json(
     reset: bool = False,
     chunks_only: bool = False,
 ) -> dict[str, Any]:
-    _maybe_load_dotenv(base_dir)
+    load_dotenv(base_dir)
     provider = resolve_provider(provider, base_dir)
 
     with open(law_json_path, encoding="utf-8") as f:

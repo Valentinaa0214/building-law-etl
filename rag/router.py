@@ -21,7 +21,6 @@ RE_TARGET_HINT = re.compile(
     r"(走道|走廊|出入口|出口|逃生|步行距離|樓梯|淨寬|淨高|寬度|高度)"
 )
 
-Route = str  # "rule" | "rag" | "hybrid"
 
 
 def classify_query(query: str) -> dict[str, Any]:
@@ -44,7 +43,7 @@ def classify_query(query: str) -> dict[str, Any]:
     if has_explain and not has_compliance:
         route = "rag"
     elif has_numeric and (has_compliance or has_citation):
-        route: Route = "hybrid" if has_explain or has_citation else "rule"
+        route = "hybrid" if has_explain or has_citation else "rule"
     elif has_numeric and has_target and has_compliance:
         route = "rule"
     elif has_compliance and has_target:

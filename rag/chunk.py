@@ -8,11 +8,9 @@
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
-from law_etl.rule_extract import article_plain_text
-
-from .keywords import article_search_terms
+from law_etl.grounding import article_text
 
 DEFAULT_MAX_CHARS = 800
 
@@ -55,12 +53,7 @@ def _make_chunk(
     subparagraph_label: str = "",
 ) -> dict:
     header = _header(law, article)
-    kw_line = article_search_terms(article, body)
-    parts = [header, f"第{article['flno']}條"]
-    if kw_line:
-        parts.append(kw_line)
-    parts.append(body)
-    text = "\n".join(parts).strip()
+    text = f"{header}\n第{article['flno']}條\n{body}".strip()
     return {
         "chunk_id": chunk_id,
         "text": text,
@@ -81,7 +74,7 @@ def _make_chunk(
 def _chunk_article(law: dict, article: dict, max_chars: int) -> list[dict]:
     law_code = law["law_code"]
     flno = article["flno"]
-    full = article_plain_text(article)
+    full = article_text(article)
     if len(full) <= max_chars:
         return [
             _make_chunk(

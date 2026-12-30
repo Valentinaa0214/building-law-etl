@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""法規 RAG index CLI。
+"""建立向量索引（選用；預設的 BM25 檢索不需要這一步）。
+
+需要 pip install -e ".[rag]"。
 
 用法：
   python index_rag.py --law-json data/output/D0070115.json
