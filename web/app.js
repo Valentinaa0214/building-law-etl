@@ -17,15 +17,8 @@
     ["G-3", "G-3", "店舖診所"], ["H-1", "H-1", "宿舍"], ["H-2a", "H-2", "集合住宅", { ...HOME, is_collective_housing: true }],
     ["H-2b", "H-2", "獨棟住宅", { ...HOME, is_collective_housing: false }], ["H-2", "H-2", "住宅（不確定類型）"], ["I", "I", "危險物品場所"],
   ];
-  // [是, 不是, 不確定]
-  const CHOICES = {
-    fire: ["是防火構造", "不是防火構造", "不確定是不是防火構造"],
-    both: ["兩側都有居室", "不是兩側都有居室", "不確定兩側有沒有居室"],
-    classroom: ["供教室使用", "不供教室使用", "不確定供不供教室使用"],
-    studio: ["是有現場觀眾的電視攝影場", "不是有現場觀眾的電視攝影場", "不確定是不是有現場觀眾的電視攝影場"],
-    duplex: ["是複層內沒有出入口的那層", "不是複層內沒有出入口的那層", "不確定是不是複層內沒有出入口的那層"],
-  };
-  const KINDS = [["building_to_outdoor", "大門"], ["stair_to_outdoor", "樓梯出口"], ["", "出入口（不確定類型）"]];
+  const CHOICES = ["fire", "both", "classroom", "studio", "duplex"];
+  const KINDS = [["building_to_outdoor", "大門"], ["stair_to_outdoor", "樓梯通往戶外的門"], ["", "不確定"]];
   const NUMBERS = { floor: "樓層", total: "總樓層", walk: "步行距離", stairs: "樓梯座數", corridor: "走廊寬度", exit: "出入口寬度", area: "樓地板面積", room: "居室面積", ward: "病房面積" };
   const STEP = { corridor: 50, exit: 50, area: 10, room: 10, ward: 10 };
   const WHOLE = new Set(["floor", "total", "stairs"]);
@@ -36,22 +29,23 @@
     area: "", room: "", ward: "", both: "", classroom: "", studio: "", duplex: "",
   };
   const MALL = { floor: 14, fire: "yes", walk: 28, stairs: 2, corridor: 1800, exit: 1200, area: 1200, room: 900, both: "yes" };
+  // [名稱, 說明, 數值]
   const EXAMPLES = [
-    ["14 樓商場", MALL],
-    ["往上一層", { ...MALL, floor: 15 }],
-    ["商場大門", { ...MALL, floor: 1, exit: 1500, corridor: 2000 }],
-    ["國小教室", { use: "D-3", floor: 3, fire: "yes", walk: 40, stairs: 2, corridor: 2200, exit: 1200, area: 900, room: 700, both: "yes", classroom: "yes" }],
-    ["老辦公室", { use: "G-2", floor: 6, fire: "", walk: 42, stairs: 2, corridor: 1600, exit: 1000, area: 500, room: 380, both: "yes" }],
+    ["14 樓商場", "全部合格的例子。試試把樓層改成 15，看結果怎麼變。", MALL],
+    ["15 樓商場", "尺寸和 14 樓完全一樣，但 15 樓以上的步行距離上限會從 30 公尺減為 20 公尺。", { ...MALL, floor: 15 }],
+    ["1 樓大門", "商場大門至少要 2 公尺寬，這裡只有 1.5 公尺。", { ...MALL, floor: 1, exit: 1500, corridor: 2000 }],
+    ["國小教室", "兩側都有教室的走廊至少要 2.4 公尺寬，這裡只有 2.2 公尺。", { use: "D-3", floor: 3, fire: "yes", walk: 40, stairs: 2, corridor: 2200, exit: 1200, area: 900, room: 700, both: "yes", classroom: "yes" }],
+    ["老辦公室", "不知道是不是防火構造，上限可能是 50 或 30 公尺，所以還不能判定。", { use: "G-2", floor: 6, fire: "", walk: 42, stairs: 2, corridor: 1600, exit: 1000, area: 500, room: 380, both: "yes" }],
   ];
 
   const form = $("form");
-  const examples = () => EXAMPLES.map(([name, values]) => ({ name, values: { ...EMPTY, ...values } }));
-  let items = examples(), file = null, picked = 0, notes = [];
+  const examples = () => EXAMPLES.map(([name, tip, values]) => ({ name, tip, values: { ...EMPTY, ...values } }));
+  let items = examples(), file = null, picked = 0, edited = false, notes = [];
 
   const options = (list) => list.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
   $("use").innerHTML = options(USES.map(([v, code, name]) => [v, name]));
   $("kind").innerHTML = options(KINDS);
-  for (const id in CHOICES) $(id).innerHTML = options(["yes", "no", ""].map((v, i) => [v, CHOICES[id][i]]));
+  for (const id of CHOICES) $(id).innerHTML = options([["yes", "是"], ["no", "不是"], ["", "不確定"]]);
   $("n").textContent = RULE_BUNDLE.rule_count;
   $("ver").textContent = RULE_BUNDLE.version;
   $("nc").innerHTML = RULE_BUNDLE.not_covered.map((x) => {
@@ -59,14 +53,11 @@
     return `<li>第${esc(a)}條${b ? `之${esc(b)}` : ""}：${esc(x.text)}</li>`;
   }).join("");
 
-  // ---- 句子裡的欄位：寬度跟著內容 ----
-  const ruler = document.createElement("span");
-  ruler.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font-weight:800;padding:0";
-  form.append(ruler);
-  function fit(el) {
-    ruler.textContent = el.tagName === "SELECT" ? el.selectedOptions[0].textContent : el.value || "？";
-    const em = parseFloat(getComputedStyle(form).fontSize);
-    el.style.width = `${Math.ceil(ruler.getBoundingClientRect().width + em * (el.tagName === "SELECT" ? 0.86 : 0.5))}px`;
+  // 欄位平常顯示說明，填錯時換成錯誤
+  for (const id in NUMBERS) {
+    const f = $(id).parentElement;
+    if (!f.querySelector("small")) f.append(document.createElement("small"));
+    f.dataset.hint = f.querySelector("small").textContent;
   }
 
   const floorText = (n) => (n === "" ? "" : Number(n) < 0 ? `B${-n}` : String(n));
@@ -98,7 +89,7 @@
     if (v.floor === 0) { errors.floor = "地面層填 1，地下一樓填 B1"; delete v.floor; }
     if (has(v.room) && has(v.area) && v.room > v.area) { errors.room = "不能大於整層面積"; delete v.room; }
     if (has(v.total) && has(v.floor) && v.floor > v.total) { errors.total = "不能小於所在樓層"; delete v.total; }
-    for (const id in CHOICES) v[id] = values[id] === "" ? undefined : values[id] === "yes";
+    for (const id of CHOICES) v[id] = values[id] === "" ? undefined : values[id] === "yes";
     v.kind = values.kind || undefined;
     [, v.code, v.name, v.extra] = USES.find((u) => u[0] === values.use);
     v.ground = v.floor === 1;
@@ -142,11 +133,13 @@
           : k === "collective" ? v.code === "H-2" && !(v.extra && !v.extra.is_collective_housing) && !v.ground
             : v.code === k || v.code.startsWith(k + "-"));
     }
-    for (const el of form.elements) {
-      fit(el);
-      if (el.id in NUMBERS) el.setAttribute("aria-invalid", Boolean(errors[el.id]));
+    for (const id in NUMBERS) {
+      const f = $(id).parentElement;
+      f.classList.toggle("bad", Boolean(errors[id]));
+      f.querySelector("small").textContent = errors[id] || f.dataset.hint;
+      $(id).setAttribute("aria-invalid", Boolean(errors[id]));
     }
-    const lines = Object.entries(errors).map(([id, t]) => `${NUMBERS[id]}：${t}`).concat(notes).map((t) => `<li>${esc(t)}</li>`).join("");
+    const lines = notes.map((t) => `<li>${esc(t)}</li>`).join("");
     if ($("err").innerHTML !== lines) $("err").innerHTML = lines;
     $("sign").className = `sign ${state}`;
     picker();
@@ -159,25 +152,28 @@
     const WORD = { pass: "符合", empty: "沒有尺寸" };
     let bad = 0, ask = 0;
     const buttons = items.map((it, i) => {
-      let name = it.name, tail = "";
+      let name = it.name, tail = "", cls = "";
       if (file) {
         const r = evaluate(it.values), n = r.rows.filter((x) => x.status === r.state).length;
         bad += r.state === "fail";
         ask += r.state === "needs_review";
+        cls = r.state;
         name = (floorText(it.values.floor) || "？") + " 樓";
         tail = `<small>${Object.keys(r.errors).length ? "要修正" : r.state === "fail" ? `${n} 項不符合` : r.state === "needs_review" ? `${n} 項缺資料` : WORD[r.state]}</small>`;
       }
-      return `<button type="button" data-i="${i}" aria-pressed="${i === picked}"><span>${esc(name)}</span>${tail}</button>`;
+      return `<button type="button" class="${cls}" data-i="${i}" aria-pressed="${i === picked}">${esc(name)}${tail}</button>`;
     }).join("");
-    const lead = !file ? "換個例子" : `${file}，${items.length} 層${bad ? `，${bad} 層不符合` : ""}${ask ? `，${ask} 層缺資料` : ""}${bad || ask ? "" : "，都符合"}`;
-    const html = `<p>${esc(lead)}</p>${buttons}${file ? '<button type="button" id="back"><span>關閉檔案</span></button>' : ""}`;
-    const box = $("pick");
+    $("lead").textContent = file ? `${file}：${items.length} 層${bad ? `，${bad} 層不符合` : ""}${ask ? `，${ask} 層缺資料` : ""}${bad || ask ? "" : "，都符合"}` : "手邊沒有資料？先套用一個例子";
+    $("tip").textContent = file ? "點一層樓，看那一層的結果。也可以直接在下面修改。"
+      : picked === -1 ? "填你自己的數字。不知道的先空著，沒填的尺寸不會檢查。"
+        : edited ? `你正在修改「${items[picked].name}」。再按一次可以還原。` : items[picked].tip;
+    $("reset").textContent = file ? "關閉檔案" : "清空，自己填";
+    const html = buttons;
+    const box = $("chips");
     if (box.dataset.html === html) return;
-    const focused = box.contains(document.activeElement) ? document.activeElement.dataset.i : undefined, x = box.scrollLeft;
+    const active = box.contains(document.activeElement) ? document.activeElement : null, sel = active && `[data-i="${active.dataset.i}"]`;
     box.innerHTML = box.dataset.html = html;
-    box.setAttribute("aria-label", file ? "檔案裡的樓層" : "範例");
-    box.scrollLeft = x;
-    if (focused !== undefined) box.querySelector(`[data-i="${focused}"]`)?.focus({ preventScroll: true });
+    if (sel) box.querySelector(sel)?.focus({ preventScroll: true });
   }
 
   const limitText = (r) => (r.rule.operator === ">=" ? "至少 " : "上限 ")
@@ -232,7 +228,7 @@
       if (fails.length > 1) sub += `另外${fails.slice(1).map((x) => NAME[x.rule.target]).join("、")}也不符合。`;
     } else if (state === "needs_review") {
       const r = asks[0], facts = [...new Set(asks.flatMap((x) => x.missing))].map((m) => RULE_BUNDLE.facts[m].replace(/^是否為?/, "是不是"));
-      head = "還不能判定";
+      head = "還缺資料";
       sub = `要先知道${facts.slice(0, 3).join("、")}${facts.length > 3 ? "等" : ""}。`;
       if (r === walk && r.worstCase < r.actual) {
         sub += `最嚴的情況，上限只有 ${r.worstCase} 公尺。`;
@@ -241,17 +237,21 @@
       } else stop = 0;
     } else if (state === "pass") {
       const blank = ["walk", "stairs", "corridor", "exit"].filter((id) => !has(v[id]) && !(v.ground && (id === "walk" || id === "stairs")));
-      head = blank.length ? "填的都符合" : walk ? "走得到" : "都符合";
-      sub = walk ? `${walk.actual} 公尺走到樓梯口，上限是 ${walk.threshold} 公尺${why(walk)}。檢查的 ${rows.length} 項都符合。` : `一共檢查了 ${rows.length} 項。`;
+      head = blank.length ? "填的都符合" : walk ? "走得到樓梯" : "都符合";
+      sub = walk ? `最遠處走 ${walk.actual} 公尺到樓梯口，上限是 ${walk.threshold} 公尺${why(walk)}。檢查的 ${rows.length} 項都符合。` : `一共檢查了 ${rows.length} 項。`;
       if (blank.length) sub += `${blank.map((id) => NUMBERS[id]).join("、")}沒有填，所以沒檢查。`;
-      if (items[picked] && !file && picked === 0) sub += "現在把 14 改成 15 看看。";
     } else {
-      head = "填幾個數字";
-      sub = "從步行距離或走廊寬度開始，不知道的先空著。";
+      head = "等你填尺寸";
+      sub = "填步行距離、樓梯、出入口或走廊寬度其中一項，就會開始檢查。";
       stop = -1;
     }
-    $("head").textContent = head;
+    $("verdict").textContent = { pass: "檢查結果：符合", fail: "檢查結果：不符合", needs_review: "檢查結果：還不能判定", empty: "檢查結果" }[state];
+    $("head").innerHTML = esc(head).replace(/(\d) (公尺|mm|座樓梯)/, "$1&nbsp;$2");
     $("sub").innerHTML = sub.split(/(?<=[。，])/).map((t) => `<span>${esc(t)}</span>`).join("");
+    $("more").hidden = !rows.length;
+    $("more").textContent = `看 ${rows.length} 項檢查和法條原文`;
+    $("bar").className = state + ($("bar").classList.contains("off") ? " off" : "");
+    $("bar").firstChild.textContent = head;
     svg.setAttribute("aria-label", `小綠人${state === "pass" ? "跑進門裡" : "停在半路"}。${head}`);
 
     const next = { key: [state, head, walk && walk.actual].join(), stop, mark, state, metres: walk && has(walk.actual) ? walk.actual : 0 };
@@ -292,42 +292,26 @@
 
   // 大小與位置只看畫面寬高，動畫每一格共用
   function measure() {
-    const W = $("sign").clientWidth, small = W <= 700, tall = Math.max(0, Math.min(1, (innerHeight - 640) / 360));
-    const s = small ? 1.75 : Math.min(3.3, 1.7 + W / 1100) * (0.8 + 0.2 * tall), man = 101 * s;
-    const pad = small ? 20 : Math.max(Math.min(W * 0.04, 56), (W - 1320) / 2 + 56);
-    const dh = man * 1.2, dw = dh * 0.56, H = Math.round(dh + (small ? 54 : 66)), base = H - (small ? 46 : 58);
-    const door = pad + dw / 2 + man * 0.05, start = W - pad - man * 0.28, len = start - door;
+    const W = $("sign").clientWidth, stacked = innerWidth <= 900, small = W <= 560;
+    const free = stacked ? Infinity : Math.max(innerHeight, 560) - document.querySelector(".word").offsetHeight - 24;
+    const s = Math.max(1.2, Math.min(W / 275, 3.2, (free - 62) / 121)), man = 101 * s;
+    const pad = Math.max(20, Math.min(48, innerWidth * 0.034)), dh = man * 1.2, dw = dh * 0.6;
+    const H = Math.round(dh + 58), base = H - 52, door = pad + dw / 2 + man * 0.05, start = W - pad - man * 0.28, len = start - door;
     const min = 1 - (dw / 2 + man * 0.36) / len; // 停下來的位置至少離門一步，才看得出沒走到
     const go = scene.stop === 1 ? 1 : scene.stop === -1 ? 0 : scene.stop === 0 ? min : Math.min(scene.stop, min);
-    const end = start - len * go, head = $("head"), sub = $("sub"), clear = man * 0.42;
-    let behind = Infinity;
-    head.style.fontSize = svg.style.marginTop = "";
-    if (small) svg.style.marginTop = "8px";
-    else {
-      // 標題不壓到門；人不會停在說明文字上
-      const free = head.parentElement.getBoundingClientRect().right - 56 - (pad + dw + 32);
-      const text = document.createRange();
-      text.selectNodeContents(head);
-      const wide = text.getBoundingClientRect().width;
-      if (wide > free) head.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(head).fontSize) * free / wide)}px`;
-      text.selectNodeContents(sub);
-      const left = text.getBoundingClientRect().left - clear, under = sub.getBoundingClientRect().bottom - head.getBoundingClientRect().bottom;
-      if (end < left) { svg.style.marginTop = `${Math.min(8, 32 - under - (dh - man)).toFixed()}px`; behind = left; }
-      else svg.style.marginTop = "8px";
-    }
-    return { W, small, s, man, pad, dh, dw, H, base, door, start, len, go, end, behind };
+    return { W, small, s, man, pad, dh, dw, H, base, door, start, len, go, end: start - len * go };
   }
 
   function paint(p) {
-    const { W, small, s, man, pad, dh, dw, H, base, door, start, len, go, end, behind } = scene.box;
+    const { W, small, s, man, pad, dh, dw, H, base, door, start, len, go, end } = scene.box;
     const eased = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
     const x = start - len * go * eased;
-    $("sub").classList.toggle("behind", x > behind);
     const stride = go === 0 ? 0 : go < 1 ? 1 - Math.max(0, (p - 0.88) / 0.12) : 1;
     const phase = Math.PI * 0.5 + (1 - eased) * go * len / (s * 15);
     const body = figure(x, base - 5 * s, s, phase, stride);
     const fs = small ? 14 : 17, ty = H - (small ? 14 : 18);
     const label = (tx, t, a) => `<text x="${tx.toFixed(1)}" y="${ty}" font-size="${fs}" text-anchor="${a}">${esc(t)}</text>`;
+    const half = scene.mark ? (scene.mark.length + 3) * fs * 0.42 : 0;
     const rest = go < 1 && scene.mark && end - (door + dw / 2) > man * 0.5;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.style.height = `${H}px`;
@@ -340,7 +324,7 @@
       ${scene.mark ? `<path d="M${end} ${base}v${small ? 9 : 12}" stroke="var(--on)" stroke-width="4"/>` : ""}
       <g color="var(--on)">${body}</g><g color="var(--bg)" clip-path="url(#dr)">${body}</g>
       ${label(pad, scene.metres ? "樓梯口" : "出口", "start")}
-      ${scene.mark && end < W - pad - (small ? 120 : 190) && end > pad + dw + (small ? 30 : 40) ? label(end, `${scene.mark} 公尺`, "middle") : ""}
+      ${scene.mark && end + half < W - pad - fs * 7.5 && end - half > pad + fs * 3.4 ? label(end, `${scene.mark} 公尺`, "middle") : ""}
       ${scene.metres ? label(W - pad, `最遠處 ${scene.metres} 公尺`, "end") : ""}`;
   }
 
@@ -374,21 +358,20 @@
     } catch (e) {
       notes = [e instanceof Error && /[\u4e00-\u9fff]/.test(e.message) ? e.message : "檔案讀不出來，請確認是 .xlsx 或 .csv。"];
       update();
+      scrollTo({ top: 0 });
     }
   }
 
   function select(i) {
     picked = i;
+    edited = false;
     scene = null; // 重跑一次
-    fill(items[i].values);
+    fill(i === -1 ? EMPTY : items[i].values);
     update();
   }
 
   // ---- 事件 ----
-  form.addEventListener("input", () => {
-    if (!file && picked !== -1) picked = -1;
-    update();
-  });
+  form.addEventListener("input", () => { edited = true; update(); });
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("focusin", (e) => { if (e.target.select) e.target.select(); });
   form.addEventListener("keydown", (e) => {
@@ -402,11 +385,15 @@
     e.target.value = id === "floor" ? floorText(next) : String(round(next));
     e.target.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  $("pick").addEventListener("click", (e) => {
+  $("chips").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     notes = [];
-    if (b.id === "back") { file = null; items = examples(); select(0); } else select(Number(b.dataset.i));
+    select(Number(b.dataset.i));
+  });
+  $("reset").addEventListener("click", () => {
+    notes = [];
+    if (file) { file = null; items = examples(); select(0); } else { select(-1); $("floor").focus(); }
   });
   $("file").addEventListener("change", (e) => { if (e.target.files[0]) load(e.target.files[0]); e.target.value = ""; });
   $("try").addEventListener("click", () => openFloors("範例檔", FloorTable.toFloors(FloorTable.parseCSV(FloorTable.SAMPLE))));
@@ -420,12 +407,13 @@
     const now = `${innerWidth}x${innerHeight}`;
     if (now === size) return;
     size = now;
-    for (const el of form.elements) fit(el);
     cancelAnimationFrame(frame);
     scene.box = measure();
     paint(1);
   });
-  if (document.fonts) document.fonts.ready.then(() => { for (const el of form.elements) fit(el); scene.box = measure(); paint(1); });
+  if (document.fonts) document.fonts.ready.then(() => { scene.box = measure(); paint(1); });
+
+  new IntersectionObserver(([e]) => $("bar").classList.toggle("off", e.isIntersecting || e.boundingClientRect.top < 0), { threshold: 0.25 }).observe($("sign"));
 
   select(0);
 })();
