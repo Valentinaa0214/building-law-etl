@@ -1,0 +1,22 @@
+{
+  "name": "七層集合住宅（全部符合）",
+  "building_use": ["H-2"],
+  "is_dwelling": true,
+  "is_collective_housing": true,
+  "fire_resistant": true,
+  "building_floors": 7,
+  "floors": [
+    {
+      "id": "1F", "floor_index": 1, "is_evacuation_floor": true,
+      "exits": [{"id": "1F-樓梯出口", "kind": "stair_to_outdoor", "width_mm": 1200, "height_mm": 2100}]
+    },
+    {
+      "id": "7F", "floor_index": 7, "is_evacuation_floor": false,
+      "is_directly_above_evacuation_floor": false,
+      "habitable_area_sqm": 180, "floor_area_sqm": 230,
+      "corridors": [{"id": "7F-走廊", "width_mm": 1200, "both_sides_habitable": true}],
+      "rooms": [{"id": "7F-A戶", "is_duplex_inner_level": false, "evac": {"walking_distance_m": 32}}],
+      "stairs": {"direct_stair_count": 1}
+    }
+  ]
+}

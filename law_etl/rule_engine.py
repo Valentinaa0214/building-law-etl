@@ -1,23 +1,33 @@
-"""MVP Rule Engine — deterministic 合規判定。
+"""Rule Engine：對建築資料做可重現的合規判定，不呼叫 LLM。
 
-載入 `review_status=active` 規則，對 Building IR / 檢核 context 輸出 violations。
+每條規則有四種結果：
+
+- pass            符合
+- fail            不符合
+- needs_review    資料不足，而且缺的資料會影響結論
+- not_applicable  規則不適用（不列入 results）
+
+條件用三值邏輯（True / False / None=未知）求值。缺資料時引擎會同時考慮
+「條件成立」與「不成立」兩種情形，兩邊結論一致才下判斷，否則回報缺少的欄位。
 """
 
 from __future__ import annotations
 
+import functools
 import json
+import operator
 import os
+import re
+import unicodedata
 from typing import Any
 
 from .config import LAW_SINGLE_URL
 
 DEFAULT_RULES_PATH = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)),
-    "data",
-    "mvp",
-    "mvp_rules_active_v0.json",
+    os.path.dirname(os.path.dirname(__file__)), "data", "rules", "evac_rules_v1.json"
 )
 
+# 量測目標 → context 欄位
 TARGET_FIELDS = {
     "exit.width_mm": "exit_width_mm",
     "exit.height_mm": "exit_height_mm",
@@ -26,240 +36,383 @@ TARGET_FIELDS = {
     "stair.count": "stair_count",
 }
 
+# 舊欄位名稱 → 現行名稱
+ALIASES = {
+    "adjacent_room_floor_area_sqm": "habitable_area_sqm",
+    "fire_resistant_structure": "fire_resistant",
+}
+
+USE_CODES = {
+    "A-1", "A-2", "B-1", "B-2", "B-3", "B-4", "C-1", "C-2",
+    "D-1", "D-2", "D-3", "D-4", "D-5", "E", "F-1", "F-2", "F-3", "F-4",
+    "G-1", "G-2", "G-3", "H-1", "H-2", "I",
+}
+_USE_GROUPS = {c[0] for c in USE_CODES}
+
+_OPS = {
+    ">=": operator.ge, "<=": operator.le, ">": operator.gt,
+    "<": operator.lt, "==": operator.eq, "!=": operator.ne,
+}
+
+_RANK = {"fail": 3, "needs_review": 2, "pass": 1}
+
+
+class InputError(ValueError):
+    """輸入資料格式錯誤。"""
+
+
+# ---------------------------------------------------------------- 載入
+
+def load_bundle(path: str = DEFAULT_RULES_PATH) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@functools.cache
+def _fact_labels() -> dict[str, str]:
+    return load_bundle()["facts"]
+
 
 def load_rules(path: str = DEFAULT_RULES_PATH) -> list[dict]:
-    with open(path, encoding="utf-8") as f:
-        bundle = json.load(f)
-    rules = bundle["rules"] if isinstance(bundle, dict) and "rules" in bundle else bundle
-    return [r for r in rules if r.get("review_status") == "active"]
+    """只回傳 active 規則，並帶上規則包的法規代碼與名稱供引用。"""
+    bundle = load_bundle(path)
+    law = {"law_code": bundle["law_code"], "law_name": bundle["law_name"]}
+    return [{**r, **law} for r in bundle["rules"] if r.get("review_status") == "active"]
 
 
-def _compare(actual: float, operator: str, threshold: float) -> bool:
-    if operator == ">=":
-        return actual >= threshold
-    if operator == "<=":
-        return actual <= threshold
-    if operator == ">":
-        return actual > threshold
-    if operator == "<":
-        return actual < threshold
-    if operator == "==":
-        return actual == threshold
-    if operator == "!=":
-        return actual != threshold
-    raise ValueError(f"未知 operator: {operator}")
+# ---------------------------------------------------------------- 用途類組
+
+def normalize_use(code: str) -> str:
+    """Ａ－１、a1、A_1 → A-1；不認得的代碼丟 InputError。"""
+    s = unicodedata.normalize("NFKC", str(code)).strip().upper()
+    s = re.sub(r"[\s_‐‑–—−-]+", "-", s).strip("-")
+    m = re.fullmatch(r"([A-I])-?(\d)?", s)
+    norm = (m.group(1) + (f"-{m.group(2)}" if m.group(2) else "")) if m else s
+    if norm not in USE_CODES and norm not in _USE_GROUPS:
+        raise InputError(f"未知的用途類組：{code}")
+    return norm
 
 
-def _normalize_uses(uses: list[str] | None) -> set[str]:
-    if not uses:
-        return set()
-    return {u.strip().upper().replace("_", "-") for u in uses}
-
-
-def _match_building_use(rule_uses: list[str], ctx_uses: list[str]) -> bool:
-    if not rule_uses:
+def _use_in(use: str | None, wanted: list[str]) -> bool | None:
+    """規則寫 A 時涵蓋 A-1、A-2；輸入只寫 B 而規則寫 B-1 時為未知。"""
+    if use is None:
+        return None
+    if any(use == w or use.startswith(w + "-") for w in wanted):
         return True
-    rule_set = _normalize_uses(rule_uses)
-    ctx_set = _normalize_uses(ctx_uses)
-    if not ctx_set:
-        return False
-    return bool(rule_set.intersection(ctx_set))
-
-
-def _parse_exclude(condition: str) -> set[str]:
-    raw = condition.split("=", 1)[1]
-    return _normalize_uses([x.strip() for x in raw.split(",") if x.strip()])
-
-
-def _match_condition(condition: str, ctx: dict[str, Any]) -> bool:
-    if condition == "location=evacuation_floor":
-        return ctx.get("is_evacuation_floor") is True
-    if condition == "location=non_evacuation_floor":
-        return ctx.get("is_evacuation_floor") is False
-    if condition == "floor!=evacuation_floor":
-        return ctx.get("is_evacuation_floor") is False
-    if condition.startswith("floor_index>="):
-        need = int(condition.split(">=", 1)[1])
-        return int(ctx.get("floor_index") or 0) >= need
-    if condition == "corridor.both_sides_habitable":
-        return ctx.get("corridor_both_sides_habitable") is True
-    if condition == "corridor.other":
-        return ctx.get("corridor_both_sides_habitable") is not True
-    if condition.startswith("room_floor_area_sqm>="):
-        need = float(condition.split(">=", 1)[1])
-        return float(ctx.get("adjacent_room_floor_area_sqm") or 0) >= need
-    if condition.startswith("exclude="):
-        excluded = _parse_exclude(condition)
-        ctx_set = _normalize_uses(ctx.get("building_use"))
-        return not ctx_set.intersection(excluded)
-    # MVP：未實作的 condition 不阻擋規則（由 notes/S2 細化）
-    return True
-
-
-def matches_scope(rule: dict, ctx: dict[str, Any]) -> bool:
-    scope = rule.get("scope") or {}
-    if not _match_building_use(scope.get("building_use") or [], ctx.get("building_use") or []):
-        return False
-    for cond in scope.get("conditions") or []:
-        if not _match_condition(cond, ctx):
-            return False
-    return True
-
-
-def _citation(rule: dict) -> dict[str, str]:
-    flno = str(rule.get("article", ""))
-    law_code = rule.get("law_code", "")
-    return {
-        "law_code": law_code,
-        "law_name": rule.get("law_name", ""),
-        "article": flno,
-        "source_quote": rule.get("source_quote", ""),
-        "source_url": LAW_SINGLE_URL.format(flno=flno, pcode=law_code),
-    }
-
-
-def _actual_from_ctx(rule: dict, ctx: dict[str, Any]) -> float | None:
-    target = rule.get("target", "")
-    key = TARGET_FIELDS.get(target, target.replace(".", "_"))
-    if key not in ctx and target not in ctx:
+    if any(w.startswith(use + "-") for w in wanted):
         return None
-    val = ctx.get(key, ctx.get(target))
-    if val is None:
+    return False
+
+
+# ---------------------------------------------------------------- 條件求值
+
+def evaluate(cond: dict | None, facts: dict[str, Any]) -> tuple[bool | None, set[str]]:
+    """回傳 (結果, 造成未知的欄位)。"""
+    if cond is None:
+        return True, set()
+    if "not" in cond:
+        v, miss = evaluate(cond["not"], facts)
+        return (None if v is None else not v), miss
+    if "all" in cond or "any" in cond:
+        is_all = "all" in cond
+        decisive = not is_all  # all 遇 False 定案；any 遇 True 定案
+        missing: set[str] = set()
+        for child in cond["all" if is_all else "any"]:
+            v, miss = evaluate(child, facts)
+            if v is decisive:
+                return decisive, set()
+            if v is None:
+                missing |= miss
+        return (None, missing) if missing else (is_all, set())
+
+    fact, op, value = cond["fact"], cond["op"], cond["value"]
+    actual = facts.get(fact)
+    if op == "in":
+        v = _use_in(actual, value)
+        return v, ({fact} if v is None else set())
+    if actual is None:
+        return None, {fact}
+    return bool(_OPS[op](actual, value)), set()
+
+
+# ---------------------------------------------------------------- 單一規則
+
+def _ok(actual: float, op: str, thresholds: list[float]) -> bool:
+    """必須同時符合所有門檻，等同採最嚴格者。"""
+    return all(_OPS[op](actual, t) for t in thresholds)
+
+
+def _strictest(op: str, thresholds: list[float]) -> float:
+    return min(thresholds) if op in ("<=", "<") else max(thresholds)
+
+
+def check_rule(
+    rule: dict, facts: dict[str, Any], gate: tuple[bool | None, set[str]] = (True, set())
+) -> dict | None:
+    """不適用時回傳 None。"""
+    applies, missing = evaluate(rule["applies_when"], facts)
+    if applies is False or gate[0] is False:
         return None
-    return float(val)
+    if gate[0] is None:
+        applies, missing = None, missing | gate[1]
 
+    op = rule["operator"]
+    certain, possible = [rule["threshold"]], [rule["threshold"]]
+    applied: list[dict] = []
+    adj_missing: set[str] = set()
+    for adj in rule.get("adjustments", []):
+        v, miss = evaluate(adj["applies_when"], facts)
+        if v is not False:
+            possible.append(adj["threshold"])
+        if v is True:
+            certain.append(adj["threshold"])
+            applied.append(adj)
+        elif v is None:
+            adj_missing |= miss
 
-def check_context(ctx: dict[str, Any], rules: list[dict]) -> dict[str, Any]:
-    """對單一檢核 context 跑所有 applicable 規則。"""
-    violations: list[dict] = []
-    passes: list[dict] = []
-    skipped: list[dict] = []
+    threshold = _strictest(op, certain)
+    field = TARGET_FIELDS[rule["target"]]
+    actual = facts.get(field)
 
-    for rule in rules:
-        if not matches_scope(rule, ctx):
-            skipped.append({"rule_id": rule["rule_id"], "reason": "scope_mismatch"})
-            continue
+    if actual is None:
+        verdict, missing = "needs_review", missing | {field}
+    elif _ok(actual, op, possible):
+        verdict, missing = "pass", set()  # 未知條件即使全部成立也符合
+    elif _ok(actual, op, certain):
+        verdict, missing = "needs_review", missing | adj_missing
+    elif applies is None:
+        verdict = "needs_review"
+    else:
+        verdict, missing = "fail", set()
 
-        actual = _actual_from_ctx(rule, ctx)
-        if actual is None:
-            skipped.append({"rule_id": rule["rule_id"], "reason": "missing_target"})
-            continue
-
-        threshold = float(rule["threshold"])
-        ok = _compare(actual, rule["operator"], threshold)
-        row = {
-            "rule_id": rule["rule_id"],
-            "target": rule["target"],
-            "actual": actual,
-            "threshold": threshold,
-            "operator": rule["operator"],
-            "unit": rule.get("unit", ""),
-            "severity": rule.get("severity", "medium"),
-            "citation": _citation(rule),
-        }
-        if ok:
-            row["status"] = "pass"
-            passes.append(row)
-        else:
-            row["status"] = "fail"
-            row["message"] = (
-                f"{rule['target']} {actual}{rule.get('unit', '')} "
-                f"未滿足 {rule['operator']} {threshold}{rule.get('unit', '')}"
-            )
-            violations.append(row)
-
+    # 只列出真正決定門檻的調整條款
+    binding = [a for a in applied if a["threshold"] == threshold != rule["threshold"]]
     return {
-        "violations": violations,
-        "passes": passes,
-        "skipped": skipped,
+        "rule_id": rule["rule_id"],
+        "title": rule["title"],
+        "status": verdict,
+        "target": rule["target"],
+        "actual": actual,
+        "operator": op,
+        "threshold": threshold,
+        "unit": rule["unit"],
+        "adjusted_by": [a["label"] for a in binding],
+        "missing": sorted(missing),
+        "message": _message(rule, verdict, actual, threshold, missing),
+        "citation": _citation(rule, binding),
     }
 
 
-def check(building_ir: dict[str, Any], rules: list[dict] | None = None) -> dict[str, Any]:
-    """對 Building IR 檢核；若 IR 已是 flat check context 則直接檢查。"""
-    rules = rules or load_rules()
+def _fmt(v: float) -> str:
+    return f"{v:g}" if isinstance(v, float) else str(v)
 
-    if any(k in building_ir for k in TARGET_FIELDS.values()) or any(
-        k in building_ir for k in TARGET_FIELDS
-    ):
-        return check_context(building_ir, rules)
 
-    contexts = expand_ir_contexts(building_ir)
-    all_violations: list[dict] = []
-    all_passes: list[dict] = []
-    all_skipped: list[dict] = []
+_UNIT = {"mm": " mm", "m": " m", "count": " 座"}
 
-    for ctx in contexts:
-        result = check_context(ctx, rules)
-        for v in result["violations"]:
-            v["context"] = ctx.get("context_id", "")
-            all_violations.append(v)
-        for p in result["passes"]:
-            p["context"] = ctx.get("context_id", "")
-            all_passes.append(p)
-        all_skipped.extend(result["skipped"])
 
+def _message(rule: dict, verdict: str, actual: Any, threshold: float, missing: set[str]) -> str:
+    unit = _UNIT[rule["unit"]]
+    bound = ("至少 " if rule["operator"] == ">=" else "不得超過 ") + _fmt(threshold) + unit
+    if verdict == "needs_review":
+        return f"需要補充資料才能判定：{'、'.join(_fact_labels()[m] for m in sorted(missing))}"
+    word = "符合" if verdict == "pass" else "不符合"
+    return f"實測 {_fmt(actual)}{unit}，規定{bound}，{word}"
+
+
+def _citation(rule: dict, binding: list[dict]) -> dict:
     return {
-        "violations": all_violations,
-        "passes": all_passes,
-        "skipped": all_skipped,
+        "law_code": rule["law_code"],
+        "law_name": rule["law_name"],
+        "article": rule["article"],
+        "article_ref": rule["article_ref"],
+        "source_quote": rule["source_quote"],
+        "source_url": LAW_SINGLE_URL.format(flno=rule["article"], pcode=rule["law_code"]),
+        "adjustments": [
+            {"article_ref": a["article_ref"], "source_quote": a["source_quote"]} for a in binding
+        ],
     }
 
 
-def expand_ir_contexts(building_ir: dict[str, Any]) -> list[dict[str, Any]]:
-    """將 floors[] IR 展開成多個檢核 context。"""
-    contexts: list[dict[str, Any]] = []
-    meta = {
-        "building_use": building_ir.get("building_use") or [],
-        "fire_resistant_structure": building_ir.get("fire_resistant_structure"),
-    }
+# ---------------------------------------------------------------- context
 
-    for floor in building_ir.get("floors") or []:
-        floor_index = floor.get("floor_index")
-        is_evac = floor.get("is_evacuation_floor")
-        base = {
-            **meta,
-            "floor_index": floor_index,
-            "is_evacuation_floor": is_evac,
-            "context_id": floor.get("id") or f"F-{floor_index}",
-        }
+def _derive(ctx: dict[str, Any], use: str | None) -> dict[str, Any]:
+    """補上可以由其他欄位確定的事實；無法確定的保持缺漏。"""
+    f = dict(ctx)
+    f["use"] = use
+    if f.get("is_basement") is None and f.get("floor_index") is not None:
+        f["is_basement"] = f["floor_index"] < 0
+    if f.get("building_floors") is None and (f.get("floor_index") or 0) >= 3:
+        f["building_floors"] = f["floor_index"]  # 至少有這麼多層
+    if use is not None:
+        if use[0] != "H":
+            f["is_dwelling"] = False
+            f["is_collective_housing"] = False
+        if use not in ("D", "D-3", "D-4", "D-5"):
+            f["is_classroom_part"] = False
+        if use[0] != "C":
+            f["is_live_audience_studio"] = False
+    if f.get("is_collective_housing") is False:
+        f["is_duplex_inner_level"] = False
+    return f
 
-        for exit_obj in floor.get("exits") or []:
-            ctx = {
-                **base,
-                "context_id": exit_obj.get("id") or base["context_id"],
-                "exit_width_mm": exit_obj.get("width_mm"),
-                "exit_height_mm": exit_obj.get("height_mm"),
-            }
-            contexts.append(ctx)
 
-        for corridor in floor.get("corridors") or []:
-            ctx = {
-                **base,
-                "context_id": corridor.get("id") or base["context_id"],
-                "corridor_width_mm": corridor.get("width_mm"),
-                "corridor_both_sides_habitable": corridor.get("both_sides_habitable"),
-                "adjacent_room_floor_area_sqm": corridor.get("adjacent_room_floor_area_sqm"),
-            }
-            contexts.append(ctx)
+def _clean_context(ctx: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in ctx.items():
+        k = ALIASES.get(k, k)
+        if v is None:
+            continue
+        if k in TARGET_FIELDS.values() or k in (
+            "floor_index", "building_floors", "habitable_area_sqm", "floor_area_sqm",
+            "ward_area_sqm", "total_floor_area_sqm",
+        ):
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise InputError(f"{k} 必須是數字，收到 {v!r}")
+            if k != "floor_index" and v < 0:
+                raise InputError(f"{k} 不可為負數")
+        out[k] = v
+    if out.get("floor_index") == 0:
+        raise InputError("floor_index 不可為 0：地面層為 1，地下一層為 -1")
+    return out
 
-        for room in floor.get("rooms") or []:
-            evac = room.get("evac") or {}
-            if "walking_distance_m" not in evac:
+
+def check_context(
+    ctx: dict[str, Any],
+    rules: list[dict],
+    gate: dict | None = None,
+    targets: set[str] | None = None,
+) -> list[dict]:
+    """檢查單一構件。多重用途逐一檢查，同一規則取最嚴重的結果。"""
+    ctx = _clean_context(ctx)
+    raw_uses = ctx.pop("building_use", None) or []
+    if isinstance(raw_uses, str):
+        raw_uses = [raw_uses]
+    uses: list[str | None] = [normalize_use(u) for u in raw_uses] or [None]
+    if targets is None:
+        targets = {t for t, field in TARGET_FIELDS.items() if field in ctx}
+
+    merged: dict[str, dict] = {}
+    for use in uses:
+        facts = _derive(ctx, use)
+        gate_value = evaluate(gate, facts)
+        for rule in rules:
+            if rule["target"] not in targets:
                 continue
-            ctx = {
-                **base,
-                "context_id": room.get("id") or base["context_id"],
-                "evac_walking_distance_m": evac.get("walking_distance_m"),
-            }
-            contexts.append(ctx)
+            row = check_rule(rule, facts, gate_value)
+            if row is None:
+                continue
+            old = merged.get(rule["rule_id"])
+            if old is None or _RANK[row["status"]] > _RANK[old["status"]]:
+                merged[rule["rule_id"]] = row
+    return list(merged.values())
 
-        stairs = floor.get("stairs") or {}
-        if "direct_stair_count" in stairs:
-            ctx = {
-                **base,
-                "stair_count": stairs.get("direct_stair_count"),
-            }
-            contexts.append(ctx)
 
-    return contexts or [{**meta, "context_id": "default"}]
+_FLOOR_KEYS = (
+    "floor_index", "is_evacuation_floor", "is_directly_above_evacuation_floor",
+    "habitable_area_sqm", "floor_area_sqm", "ward_area_sqm",
+)
+_BUILDING_KEYS = (
+    "fire_resistant", "building_floors", "total_floor_area_sqm",
+    "is_dwelling", "is_collective_housing",
+)
+
+
+def _element(base: dict, floor_id: str, obj: dict, suffix: str, fields: dict) -> dict:
+    ctx = {**base, "context_id": obj.get("id") or f"{floor_id}-{suffix}", **fields}
+    if obj.get("building_use"):
+        ctx["building_use"] = obj["building_use"]
+    return ctx
+
+
+def expand_building(ir: dict[str, Any]) -> list[tuple[dict, set[str]]]:
+    """Building JSON → [(context, 要檢查的 targets)]。欄位說明見 schemas/building_v1.json。"""
+    ir = {ALIASES.get(k, k): v for k, v in ir.items()}
+    floors = ir.get("floors")
+    if not isinstance(floors, list) or not floors:
+        raise InputError("缺少 floors")
+    building = {k: ir.get(k) for k in _BUILDING_KEYS}
+    if building["building_floors"] is None:
+        # 沒給總樓層數時，至少有資料中出現過的最高樓層；不足 3 層則維持未知
+        top = max((f.get("floor_index") or 0 for f in floors), default=0)
+        building["building_floors"] = top if top >= 3 else None
+
+    out: list[tuple[dict, set[str]]] = []
+    for floor in floors:
+        floor = {ALIASES.get(k, k): v for k, v in floor.items()}
+        fid = floor.get("id") or f"F{floor.get('floor_index', '?')}"
+        base = {
+            **building,
+            **{k: floor.get(k) for k in _FLOOR_KEYS},
+            "building_use": floor.get("building_use") or ir.get("building_use"),
+        }
+
+        for i, e in enumerate(floor.get("exits") or [], 1):
+            fields = {
+                "exit_kind": e.get("kind"),
+                "exit_width_mm": e.get("width_mm"),
+                "exit_height_mm": e.get("height_mm"),
+            }
+            out.append((_element(base, fid, e, f"exit{i}", fields), {"exit.width_mm", "exit.height_mm"}))
+        for i, c in enumerate(floor.get("corridors") or [], 1):
+            c = {ALIASES.get(k, k): v for k, v in c.items()}
+            fields = {
+                "corridor_width_mm": c.get("width_mm"),
+                "corridor_both_sides_habitable": c.get("both_sides_habitable"),
+                "is_classroom_part": c.get("is_classroom_part"),
+            }
+            if c.get("habitable_area_sqm") is not None:
+                fields["habitable_area_sqm"] = c["habitable_area_sqm"]
+            out.append((_element(base, fid, c, f"corridor{i}", fields), {"corridor.width_mm"}))
+        for i, r in enumerate(floor.get("rooms") or [], 1):
+            fields = {
+                "evac_walking_distance_m": (r.get("evac") or {}).get("walking_distance_m"),
+                "is_duplex_inner_level": r.get("is_duplex_inner_level"),
+                "is_live_audience_studio": r.get("is_live_audience_studio"),
+            }
+            out.append((_element(base, fid, r, f"room{i}", fields), {"evac.walking_distance_m"}))
+        if "stairs" in floor:
+            fields = {"stair_count": (floor["stairs"] or {}).get("direct_stair_count")}
+            out.append((_element(base, fid, {}, "stairs", fields), {"stair.count"}))
+    return out
+
+
+# ---------------------------------------------------------------- 對外入口
+
+def check(data: dict[str, Any], rules: list[dict] | None = None) -> dict[str, Any]:
+    """檢查整棟建築（有 floors）或單一構件的扁平 context。"""
+    if not isinstance(data, dict):
+        raise InputError("輸入必須是 JSON 物件")
+    bundle = load_bundle()
+    if rules is None:
+        rules = load_rules()
+    gate = bundle["applicability"]["applies_when"]
+
+    results: list[dict] = []
+    if "floors" in data:
+        for ctx, targets in expand_building(data):
+            for row in check_context(ctx, rules, gate, targets):
+                results.append({"context": ctx["context_id"], **row})
+    else:
+        ctx_id = data.get("context_id", "input")
+        for row in check_context(data, rules, gate):
+            results.append({"context": ctx_id, **row})
+
+    groups = {
+        "violations": [r for r in results if r["status"] == "fail"],
+        "needs_review": [r for r in results if r["status"] == "needs_review"],
+        "passes": [r for r in results if r["status"] == "pass"],
+    }
+    if groups["violations"]:
+        overall = "fail"
+    elif groups["needs_review"]:
+        overall = "needs_review"
+    elif groups["passes"]:
+        overall = "pass"
+    else:
+        overall = "not_applicable"
+    return {
+        "overall": overall,
+        "summary": {k: len(v) for k, v in groups.items()},
+        "law_version": bundle["version"],
+        **groups,
+    }
