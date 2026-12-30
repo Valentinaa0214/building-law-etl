@@ -80,12 +80,12 @@ law_etl/          ETL、門檻抽取、引文驗證、Rule Engine
 rag/              BM25 檢索、問答路由、選用的向量檢索
 data/snapshots/   官方法規全文快照
 data/rules/       可執行規則包
-data/gold/        人工標註的評測集
+data/gold/        評測集
 web/              Demo（與 Python 共用同一份規則）
 schemas/          建築 JSON、規則、草稿的 JSON Schema
 ```
 
-更新法規：`python etl.py --law D0070115 --refresh`。修正日期改變時，測試會失敗，提醒規則包需要重新覆核。
+更新法規：`python etl.py --law D0070115 --refresh`。頁面上的修正日期和目前版本不同時會出現警告，代表規則包需要重新覆核。
 
 ## 限制
 
