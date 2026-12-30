@@ -6,7 +6,7 @@
 
 **[線上 Demo](https://valentinaa0214.github.io/building-law-etl/)**｜[評測](docs/evaluation.md)｜[規則格式與判定方式](docs/rules.md)
 
-![Demo：16 樓商場的步行距離超過上限，小綠人跑到 20 公尺就停下來](docs/demo.png)
+![Demo：15 樓商場的步行距離超過上限，整個畫面變紅，小綠人跑到 20 公尺就停下來](docs/demo.png)
 
 Demo 可以直接輸入數值，也可以上傳 Excel 或 CSV（一列一層樓）檢查整棟。檔案只在瀏覽器裡解析，不會傳到伺服器。
 

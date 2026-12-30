@@ -170,7 +170,7 @@
     return toFloors(parseCSV(decode(buffer)));
   }
 
-  const api = { parseCSV, parseXlsx, decode, toFloors, readFile, SAMPLE };
+  const api = { parseCSV, parseXlsx, decode, toFloors, readFile, floorOf, SAMPLE };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FloorTable = api;
 })(typeof self !== "undefined" ? self : this);
