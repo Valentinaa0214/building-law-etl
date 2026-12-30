@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 
 from .chinese_num import normalize_digits
+from .tables import TABLE_NL
 
 RE_CHAPTER = re.compile(r"^第\s*([一二三四五六七八九十百]+)\s*章\s*(.*)$")
 RE_SECTION = re.compile(r"^第\s*([一二三四五六七八九十百]+)\s*節\s*(.*)$")
@@ -28,8 +29,8 @@ def segment(body: str, part: str = "") -> list[dict]:
     cur_para: dict | None = None
     cur_sub: dict | None = None
 
-    for raw_line in body.splitlines():
-        line = raw_line.strip()
+    for raw_line in body.split("\n"):
+        line = raw_line.strip(" \t\r")
         if not line:
             continue
         norm = normalize_digits(line)
@@ -37,6 +38,7 @@ def segment(body: str, part: str = "") -> list[dict]:
         m = RE_CHAPTER.match(norm)
         if m:
             chapter = f"第{m.group(1)}章 {m.group(2)}".strip()
+            section = ""  # 換章後不可沿用上一章的節
             cur = cur_para = cur_sub = None
             continue
 
@@ -88,4 +90,15 @@ def segment(body: str, part: str = "") -> list[dict]:
         cur["paragraphs"].append(cur_para)
         cur_sub = None
 
+    _restore_tables(articles)
     return articles
+
+
+def _restore_tables(articles: list[dict]) -> None:
+    for a in articles:
+        for para in a["paragraphs"]:
+            para["text"] = para["text"].replace(TABLE_NL, "\n")
+            for sub in para["subparagraphs"]:
+                sub["text"] = sub["text"].replace(TABLE_NL, "\n")
+                for item in sub.get("items", []):
+                    item["text"] = item["text"].replace(TABLE_NL, "\n")
