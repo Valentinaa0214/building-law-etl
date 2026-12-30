@@ -36,7 +36,20 @@ python eval_rag.py --rows
 
 ### LLM 抽取
 
-設定 `OPENAI_API_KEY` 後執行 `python eval_extract.py --provider openai`，會用同一份 gold 計分。評測時關閉失敗回退，避免 heuristic 的結果混進 LLM 的分數。
+`gpt-4o-mini`、temperature 0、單一版 prompt（[`extract_rule_spec.md`](../prompts/extract_rule_spec.md)），2026-12-31 執行一次。
+
+| 資料 | 方法 | Precision | Recall | F1 | 整條全對 | 引文逐字 |
+| --- | --- | --- | --- | --- | --- | --- |
+| dev | gpt-4o-mini | 0.58 | 0.75 | 0.65 | 35% | 81% |
+| | 規則式 | 1.00 | 0.91 | 0.95 | 85% | 100% |
+| test | gpt-4o-mini | 0.47 | 0.85 | 0.61 | 20% | 95% |
+| | 規則式 | 0.89 | 0.80 | 0.84 | 60% | 100% |
+
+- LLM 在 test 的 recall 高一筆，但抽出的結果約有一半不正確，F1 與「所有數字都當門檻」相同。
+- LLM 會改寫引文，dev 有 19% 不是逐字原文，由引文驗證標記出來。
+- 這只比較了一個小型模型與一版 prompt，不能推論到其他模型。
+
+重現：設定 `OPENAI_API_KEY` 後執行 `python eval_extract.py --provider openai`。評測時關閉失敗回退，避免規則式的結果混進 LLM 的分數。
 
 ## 條文檢索
 
