@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>逃生法規檢查</title>
-<meta name="claude:search" content="輸入一層樓的用途與尺寸，檢查是否符合台灣建築技術規則第89至95條的逃生規定。小綠人會沿著逃生路線跑，超過法定距離就停下來；每項結論附法條原文。Building egress code checker with an animated exit-sign runner.">
+<meta name="claude:search" content="輸入一層樓的用途與尺寸，或上傳整棟的 Excel、CSV，檢查是否符合台灣建築技術規則第89至95條的逃生規定。小綠人會沿著逃生路線跑，超過法定距離就停下來；每項結論附法條原文。Building egress code checker with an animated exit-sign runner.">
 <meta name="description" content="輸入一層樓的用途與尺寸，檢查走廊、出入口、步行距離與樓梯是否符合建築技術規則，每項結論都附法條原文。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007a4a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12l4 7M18 19l-5 3 1 5M18 19l4 4 5-1M14 13l-5 2-2-3M15 13l6 0 2 3'/%3E%3C/g%3E%3Ccircle cx='12' cy='7' r='2.8' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +39,16 @@ h1{font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.15;letter-spac
 .ex button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 .ex b{display:block;font-weight:700;line-height:1.4}
 .ex span{display:block;font-size:14px;line-height:1.45;color:var(--soft)}
+.ex.floors{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(150px,1fr);overflow-x:auto;padding:2px 2px 8px;margin-inline:-2px}
+.ex .fail{color:var(--red)}.ex .needs_review{color:var(--amber)}.ex .pass{color:var(--green)}
+.up{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px}
+.top .up p{margin:0;color:var(--ink);font-weight:500}
+.btn{position:relative;display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:8px;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--ink)}.btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.btn:focus-within{outline:3px solid var(--green);outline-offset:2px}
+.link{min-height:44px;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.top .hint{margin-top:2px}#up-e{margin:0;padding-left:20px}#up-e:empty{display:none}
+.drop{outline:3px dashed var(--green);outline-offset:-10px}
 @media(max-width:900px){.top{padding-block:24px 18px}
 .ex{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:200px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:2px 20px 8px;scroll-padding-inline:20px}.ex button{scroll-snap-align:start}}
 </style>
@@ -46,6 +56,15 @@ h1{font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.15;letter-spac
   <h1>這層樓的逃生設計合規嗎？</h1>
   <p>填入用途和尺寸，立刻對照《建築技術規則》。先選一個範例看看，再改成你自己的數字。</p>
   <div class="ex" id="ex" role="group" aria-label="範例"></div>
+  <div class="up" id="up">
+    <p id="up-s">有整棟的資料？</p>
+    <label class="btn"><input type="file" id="file" accept=".xlsx,.csv,text/csv">上傳 Excel 或 CSV</label>
+    <button type="button" class="link" id="try">試試範例檔</button>
+    <a class="link" id="tpl" download="floors-template.csv">下載範本</a>
+    <button type="button" class="link" id="back" hidden>回到範例</button>
+  </div>
+  <p class="hint" id="up-h">一列填一層樓。檔案只在你的瀏覽器裡讀取，不會傳到任何地方。</p>
+  <ul class="err" id="up-e" role="alert"></ul>
 </header>
 
 <style>
@@ -55,7 +74,7 @@ form{display:grid;gap:22px}
 fieldset{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 legend{padding:0 0 8px;font-weight:700}
 .w{grid-column:1/-1}
-.f label{display:block;font-size:15px;margin-bottom:4px}
+.f label,.lab{display:block;font-size:15px;margin-bottom:4px}
 .box{display:flex;align-items:center;height:46px;background:var(--field);border:1px solid var(--edge);border-radius:8px}
 .box:focus-within{outline:3px solid var(--green);outline-offset:1px}
 .box input,.f select{flex:1;width:100%;height:100%;padding:0 12px;font:inherit;font-size:17px;font-variant-numeric:tabular-nums;color:inherit;background:none;border:0;outline:0}
@@ -69,8 +88,6 @@ legend{padding:0 0 8px;font-weight:700}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .seg label:has(:checked){background:var(--green);color:var(--bg);font-weight:700}
 .seg label:has(:focus-visible){outline:3px solid var(--green);outline-offset:-5px;outline-color:currentColor}
-.c label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-.c input{width:20px;height:20px;margin:0;accent-color:var(--lit);flex:none}
 .hint{font-size:14px;color:var(--soft)}
 .clear{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
@@ -81,8 +98,7 @@ legend{padding:0 0 8px;font-weight:700}
     <div class="f w"><label for="use">用途</label><select id="use"></select></div>
     <div class="f"><label for="floor">樓層</label><div class="box"><input id="floor" type="number" inputmode="text" step="1" aria-describedby="floor-e"><i>樓</i></div><p class="err" id="floor-e" aria-live="polite"></p></div>
     <div class="f" data-show="C I"><label for="total">建築總樓層</label><div class="box"><input id="total" type="number" inputmode="numeric" min="1" step="1" aria-describedby="total-e"><i>層</i></div><p class="err" id="total-e" aria-live="polite"></p></div>
-    <div class="f w"><label id="fire-l">防火構造或使用不燃材料</label>
-      <div class="seg" role="radiogroup" aria-labelledby="fire-l"><label><input type="radio" name="fire" value="yes">是</label><label><input type="radio" name="fire" value="no">不是</label><label><input type="radio" name="fire" value="">不確定</label></div></div>
+    <div class="f w"><p class="lab" id="fire-l">防火構造或使用不燃材料</p><div class="seg" role="radiogroup" aria-labelledby="fire-l" data-name="fire"></div></div>
   </fieldset>
   <fieldset><legend>尺寸</legend>
     <div class="f w" data-show="ground"><label for="kind">出入口類型</label><select id="kind"><option value="building_to_outdoor">建築物的大門</option><option value="stair_to_outdoor">直通樓梯的出口</option><option value="">不確定</option></select></div>
@@ -90,10 +106,10 @@ legend{padding:0 0 8px;font-weight:700}
     <div class="f" data-show="upper"><label for="stairs">直通樓梯</label><div class="box"><input id="stairs" type="number" inputmode="numeric" min="0" step="1" aria-describedby="stairs-e"><i>座</i></div><p class="err" id="stairs-e" aria-live="polite"></p></div>
     <div class="f"><label for="corridor">走廊寬度</label><div class="box"><input id="corridor" type="number" inputmode="numeric" min="0" step="any" aria-describedby="corridor-e"><i>mm</i></div><p class="err" id="corridor-e" aria-live="polite"></p></div>
     <div class="f"><label for="exit">出入口寬度</label><div class="box"><input id="exit" type="number" inputmode="numeric" min="0" step="any" aria-describedby="exit-e"><i>mm</i></div><p class="err" id="exit-e" aria-live="polite"></p></div>
-    <div class="c w"><label for="both"><input type="checkbox" id="both">走廊兩側都有居室</label></div>
-    <div class="c w" data-show="D-3 D-4 D-5"><label for="classroom"><input type="checkbox" id="classroom">供教室使用</label></div>
-    <div class="c w" data-show="C"><label for="studio"><input type="checkbox" id="studio">有現場觀眾的電視攝影場</label></div>
-    <div class="c w" data-show="collective"><label for="duplex"><input type="checkbox" id="duplex">複層住宅內沒有出入口的樓層</label></div>
+    <div class="f w"><p class="lab" id="both-l">走廊兩側都有居室</p><div class="seg" role="radiogroup" aria-labelledby="both-l" data-name="both"></div></div>
+    <div class="f w" data-show="D-3 D-4 D-5"><p class="lab" id="classroom-l">供教室使用</p><div class="seg" role="radiogroup" aria-labelledby="classroom-l" data-name="classroom"></div></div>
+    <div class="f w" data-show="C"><p class="lab" id="studio-l">有現場觀眾的電視攝影場</p><div class="seg" role="radiogroup" aria-labelledby="studio-l" data-name="studio"></div></div>
+    <div class="f w" data-show="collective"><p class="lab" id="duplex-l">複層住宅內沒有出入口的樓層</p><div class="seg" role="radiogroup" aria-labelledby="duplex-l" data-name="duplex"></div></div>
   </fieldset>
   <fieldset><legend>面積</legend>
     <div class="f"><label for="area">該層樓地板</label><div class="box"><input id="area" type="number" inputmode="decimal" min="0" step="any" aria-describedby="area-e"><i>㎡</i></div><p class="err" id="area-e" aria-live="polite"></p></div>
@@ -158,6 +174,7 @@ legend{padding:0 0 8px;font-weight:700}
 
 <script src="rules.js"></script>
 <script src="engine.js"></script>
+<script src="table.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
