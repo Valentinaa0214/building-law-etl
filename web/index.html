@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逃生法規檢查</title>
+<meta name="claude:search" content="填入一層樓的用途與尺寸，或上傳整棟的 Excel、CSV，檢查是否符合台灣建築技術規則第89至95條的逃生規定。右側結果是一塊安全標誌：合格是綠色，小綠人跑進門；不合格變紅，跑到法定上限就停下來。Building egress code checker styled as an exit sign.">
+<meta name="description" content="填入一層樓的用途與尺寸，立刻對照建築技術規則的逃生規定，每項結論都附法條原文。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23007d4b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12l4 7M18 19l-5 3 1 5M18 19l4 4 5-1M14 13l-5 2-2-3M15 13l6 0 2 3'/%3E%3C/g%3E%3Ccircle cx='12' cy='7' r='2.8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Overpass:wght@400..900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--safe:#007d4b;--stop:#cf271c;--warn:#ffcb2e;
+--paper:light-dark(#fff,#121513);--ink:light-dark(#121513,#eef1ef);--soft:light-dark(#5a615d,#a2aaa5);--line:light-dark(#c9cfcc,#414a45);--field:light-dark(#eef1ef,#232925);
+--good:light-dark(#007d4b,#45c98f);--bad:light-dark(#cf271c,#ff8a80);--ask:light-dark(#7d5a00,#ffcb2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Overpass,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:auto;padding-inline:clamp(20px,4vw,56px)}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr);align-items:start}
+.panel{padding:22px clamp(20px,4vw,56px) 40px}
+.panel>*{max-width:680px;margin-inline-start:auto}
+.brand{display:flex;justify-content:space-between;font-size:16px;font-weight:700}.brand a{font-weight:400}
+h1{margin-top:clamp(18px,3.4vh,40px);font-size:clamp(28px,2.4vw,42px);font-weight:900;line-height:1.25;letter-spacing:-.02em}h1 span{display:inline-block}
+.lead{margin-top:10px}
+.pick{margin-top:clamp(16px,2.8vh,28px)}
+.pick header{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
+.pick div{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.pick button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);white-space:nowrap}
+.pick button:hover{border-color:var(--ink)}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.pick button small{margin-inline-start:7px;font-size:15px}
+.pick button.fail small{color:var(--bad)}.pick button.needs_review small{color:var(--ask)}.pick button.pass small{color:var(--good)}.pick button[aria-pressed=true] small{color:inherit}
+.pick button.plain{border:0;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:400}
+#tip{margin-top:10px;color:var(--soft);line-height:1.5;min-height:3em}
+#form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin-top:6px}
+#form h2{grid-column:1/-1;font-size:17px;font-weight:700;border-top:2px solid var(--ink);padding-top:10px}
+#form h2~h2{margin-top:8px}
+.f{display:block;position:relative;font-size:16px;line-height:1.4}
+.f>span{display:block}
+.f :is(input,select){display:block;width:100%;height:46px;margin-top:4px;padding:0 10px;font:700 20px/1 Overpass,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--field);border:0;border-bottom:2px solid var(--ink);border-radius:0;appearance:none}
+.f select{font-size:17px;padding-inline-end:24px;background:var(--field) no-repeat right 9px center/11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808a85' stroke-width='1.8'/%3E%3C/svg%3E")}
+.f option{background:var(--paper);color:var(--ink)}
+.f :is(input,select):focus{outline:3px solid var(--good);outline-offset:0}
+.f i{position:absolute;right:10px;top:38px;font-style:normal;color:var(--soft);pointer-events:none}
+.f small{display:block;margin-top:3px;font-size:14px;color:var(--soft)}
+.f.bad small{color:var(--bad);font-weight:700}.f.bad input{border-color:var(--bad)}
+.whole{margin-top:22px;border-top:2px solid var(--ink);padding-top:10px}
+.whole h2{font-size:17px;font-weight:700}
+.whole div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:8px}
+.whole button,.whole a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.up{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:var(--ink);color:var(--paper);font-weight:700}
+.up input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}.up:focus-within{outline:3px solid var(--good);outline-offset:3px}
+.err{margin:10px 0 0;padding:0;list-style:none;color:var(--bad);font-weight:700}.err:empty{display:none}
+
+.sign{--on:#fff;--bg:var(--safe);position:sticky;top:0;display:flex;flex-direction:column;justify-content:space-between;height:100svh;min-height:560px;background:var(--bg);color:var(--on);transition:background-color .45s;overflow:hidden}
+.sign.fail{--bg:var(--stop)}.sign.needs_review{--bg:var(--warn);--on:#121513}.sign.empty{--bg:#39423d}
+.word{padding:22px clamp(20px,3.4vw,48px) 0}
+.word h2{font-size:clamp(18px,1.5vw,22px);font-weight:700;line-height:1.3}
+#head{margin-top:clamp(18px,3.4vh,40px);font-size:clamp(44px,5.7vw,108px);font-weight:900;line-height:1.05;letter-spacing:-.035em}
+#sub{margin-top:clamp(12px,2vh,20px);max-width:27em;font-size:clamp(17px,1.4vw,21px);font-weight:500;line-height:1.55}
+#sub span{display:inline-block}
+#more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700}
+#run{display:block;width:100%;flex:none}
+#run text{font-family:Overpass,"Noto Sans TC",sans-serif;font-weight:600;fill:var(--on)}
+#bar{display:none}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.sign{position:relative;height:auto;min-height:0;scroll-margin:0}.panel{padding-bottom:32px}#run{margin-top:20px}
+#bar{--on:#fff;position:fixed;z-index:4;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--safe);color:var(--on);text-decoration:none;transition:transform .2s}
+#bar b{font-size:22px;font-weight:900}#bar span{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#bar.fail{background:var(--stop)}#bar.needs_review{background:var(--warn);--on:#121513}#bar.empty{background:#39423d}#bar.off{transform:translateY(110%)}}
+@media(max-width:560px){.pick header{flex-wrap:wrap;gap:0 16px}#form{grid-template-columns:repeat(2,minmax(0,1fr))}#tip{min-height:0}}
+</style>
+<main class="tool">
+  <div class="panel">
+    <div class="brand"><span>逃生法規檢查</span><a href="https://github.com/Valentinaa0214/building-law-etl">GitHub</a></div>
+    <h1><span>這層樓的逃生設計，</span><span>符合法規嗎？</span></h1>
+    <p class="lead">填入一層樓的尺寸，馬上看到合不合格、差多少、違反哪一條。依據台灣建築技術規則第 89 到 95 條。</p>
+
+    <div class="pick" id="pick"><header><p id="lead"></p><button type="button" class="plain" id="reset"></button></header><div id="chips" role="group" aria-labelledby="lead"></div><p id="tip" aria-live="polite"></p><ul class="err" id="err" role="alert"></ul></div>
+
+    <form id="form" novalidate>
+      <h2>這層樓</h2>
+      <label class="f"><span>用途</span><select id="use"></select></label>
+      <label class="f"><span>樓層</span><input id="floor" autocomplete="off"><i>樓</i><small>地下一樓填 B1</small></label>
+      <label class="f"><span>是防火構造嗎</span><select id="fire"></select></label>
+      <label class="f" data-show="C I"><span>整棟有幾層</span><input id="total" inputmode="numeric" autocomplete="off"><i>層</i></label>
+      <label class="f"><span>整層面積</span><input id="area" inputmode="decimal" autocomplete="off"><i>㎡</i></label>
+      <label class="f"><span>居室面積</span><input id="room" inputmode="decimal" autocomplete="off"><i>㎡</i><small>不含走廊、廁所、樓梯間</small></label>
+      <label class="f" data-show="F-1"><span>病房面積</span><input id="ward" inputmode="decimal" autocomplete="off"><i>㎡</i></label>
+      <label class="f" data-show="D-3 D-4 D-5"><span>供教室使用嗎</span><select id="classroom"></select></label>
+      <label class="f" data-show="C"><span>有觀眾的攝影場嗎</span><select id="studio"></select></label>
+      <label class="f" data-show="collective"><span>複層住宅的內層嗎</span><select id="duplex"></select><small>沒有自己出入口的那層</small></label>
+      <h2>逃生路線</h2>
+      <label class="f" data-show="upper"><span>步行距離</span><input id="walk" inputmode="decimal" autocomplete="off"><i>公尺</i><small>最遠處走到樓梯口</small></label>
+      <label class="f" data-show="upper"><span>直通樓梯</span><input id="stairs" inputmode="numeric" autocomplete="off"><i>座</i></label>
+      <label class="f" data-show="ground"><span>出入口類型</span><select id="kind"></select></label>
+      <label class="f"><span>出入口寬度</span><input id="exit" inputmode="numeric" autocomplete="off"><i>mm</i><small>填最窄的一處</small></label>
+      <label class="f"><span>走廊寬度</span><input id="corridor" inputmode="numeric" autocomplete="off"><i>mm</i></label>
+      <label class="f"><span>走廊兩側都有居室嗎</span><select id="both"></select></label>
+    </form>
+
+    <div class="whole">
+      <h2>要檢查整棟？</h2>
+      <p>用 Excel 或 CSV，一列填一層樓。檔案只在你的瀏覽器裡讀取，不會上傳。</p>
+      <div><label class="up"><input type="file" id="file" accept=".xlsx,.csv,text/csv">選擇檔案</label><button type="button" id="try">先看範例檔</button><a id="tpl" download="floors-template.csv">下載範本</a></div>
+    </div>
+  </div>
+
+  <section class="sign" id="sign" aria-label="檢查結果">
+    <div class="word"><h2 id="verdict"></h2><p id="head" aria-live="polite" aria-atomic="true"></p><p id="sub"></p><a id="more" href="#list"></a></div>
+    <svg id="run" role="img" aria-label="逃生路線示意"></svg>
+  </section>
+</main>
+<a id="bar" href="#sign"><b></b><span>看結果</span></a>
+
+<style>
+.list{padding-block:clamp(48px,8vw,112px)}
+.list h2,.foot h2{font-size:clamp(28px,3.4vw,48px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.row{border-top:2px solid var(--ink);padding-block:26px 30px}
+.note{margin-top:12px;color:var(--soft)}
+.rows{margin-top:clamp(24px,4vw,48px)}
+.row summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.62fr);gap:10px 40px;align-items:center;list-style:none;cursor:pointer}
+.row summary::-webkit-details-marker{display:none}
+.row h3{font-size:20px;font-weight:700;line-height:1.4}
+.row h3 small{display:block;font-size:16px;font-weight:500}
+.fail h3 small,.fail .big{color:var(--bad)}.needs_review h3 small{color:var(--ask)}.pass h3 small{color:var(--good)}
+.big{font-size:clamp(40px,5vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em;text-align:end;white-space:nowrap}
+.big i{font-style:normal;font-size:.34em;font-weight:700;letter-spacing:0;margin-inline-start:.2em}
+.gauge{position:relative;height:56px}
+.gauge b{position:absolute;inset:26px auto auto 0;height:8px;background:currentColor}
+.gauge::before{content:"";position:absolute;inset:29px 0 auto;height:2px;background:var(--line)}
+.gauge em{position:absolute;top:14px;height:32px;border-inline-start:3px solid var(--ink)}
+.gauge span{position:absolute;top:-10px;font-size:15px;white-space:nowrap;color:var(--soft)}
+.fail .gauge b{color:var(--bad)}.pass .gauge b{color:var(--good)}.needs_review .gauge b{color:var(--ask)}
+.law{margin-top:18px;max-width:46em}
+.law blockquote{margin:0 0 14px;font-size:20px;line-height:1.75}
+.law cite{display:block;font:15px/1.5 Overpass,"Noto Sans TC",sans-serif;color:var(--soft)}
+.law>p{margin-bottom:12px}
+@media(max-width:800px){.row summary{grid-template-columns:minmax(0,1fr) auto;gap:18px 16px}.gauge{grid-column:1/-1;grid-row:2}.law blockquote{font-size:18px}}
+.foot{border-top:2px solid var(--ink);padding-block:clamp(40px,6vw,80px) 64px}
+.foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,64px)}
+.foot h2{font-size:clamp(22px,2vw,28px);margin-bottom:10px}.foot p{max-width:34em}.foot p+p{margin-top:10px}
+.foot ul{margin:0;padding-inline-start:1.1em}
+@media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.drop body::after{content:"放開來檢查這個檔案";position:fixed;inset:16px;z-index:5;display:grid;place-items:center;border:4px dashed #fff;background:#121513e6;color:#fff;font-size:32px;font-weight:900}
+</style>
+<section class="list wrap" id="list"><h2 id="count"></h2><p class="note">數字是你填的，直線是法定標準。點一項可以看法條原文。</p><div class="rows" id="rows"></div></section>
+
+<footer class="foot"><div class="wrap">
+  <div><h2>怎麼判定</h2>
+    <p><span id="n"></span> 條規則直接計算，不使用 AI，同樣的輸入永遠得到同樣的結果。每段引文都逐字比對過法條原文。</p>
+    <p>沒填的尺寸不會檢查，畫面會寫出來。其他條件不確定時，只有會影響結論才變成黃色，告訴你缺什麼。</p></div>
+  <div><h2>沒有檢查的部分</h2><ul id="nc"></ul></div>
+  <div><h2>使用限制</h2>
+    <p>僅供展示，不構成法規審查意見。綠色只代表列出的項目符合，不代表整棟建築安全或合法。</p>
+    <p>依據<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0070115">建築技術規則建築設計施工編</a>，<span id="ver"></span> 版。</p></div>
+</div></footer>
+
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="table.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

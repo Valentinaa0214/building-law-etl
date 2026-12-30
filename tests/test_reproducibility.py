@@ -2,17 +2,18 @@
 
 import copy
 
-from law_etl.pipeline import run
 from law_etl import normalize as normalize_mod
+from law_etl.pipeline import run
 
 
 def test_content_hash_stable_across_runs(tmp_path):
-    import shutil, os
+    import os
+    import shutil
 
-    # 複製 fixture 到臨時 base_dir，避免污染 data/output
+    # 複製快照 到臨時 base_dir，避免污染 data/output
     base = tmp_path
-    os.makedirs(base / "data" / "fixtures")
-    shutil.copy("data/fixtures/D0070115.txt", base / "data" / "fixtures" / "D0070115.txt")
+    os.makedirs(base / "data")
+    shutil.copytree("data/snapshots", base / "data" / "snapshots")
 
     r1 = run("D0070115", base_dir=str(base))
     r2 = run("D0070115", base_dir=str(base))

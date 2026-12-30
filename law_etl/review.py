@@ -7,7 +7,6 @@ import json
 import os
 from typing import Any
 
-
 REVIEW_COLUMNS = [
     "rule_id",
     "article",
@@ -68,7 +67,7 @@ def write_review_sheet(rules: list[dict], out_dir: str, stem: str = "review_shee
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(
             {
-                "description": "人工覆核表：填 reviewer_decision=approve|revise|reject；revise 時填 corrected 欄位",
+                "description": "填 reviewer_decision=approve|revise|reject；revise 時填 corrected 欄位",
                 "workflow": "draft/review_required → reviewed → active",
                 "rows": rows,
             },

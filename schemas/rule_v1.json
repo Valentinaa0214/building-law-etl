@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Executable rule bundle v1",
+  "description": "引擎實際執行的規則包。抽取階段的草稿格式見 rule_spec_v0.json。",
+  "type": "object",
+  "required": ["bundle_id", "law_code", "law_name", "version", "applicability", "not_covered", "facts", "rule_count", "rules"],
+  "properties": {
+    "rule_count": {"type": "integer"},
+    "applicability": {"type": "object", "required": ["article", "source_quote", "applies_when"]},
+    "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}}
+  },
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "required": ["all"], "additionalProperties": false, "properties": {"all": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}}}},
+        {"type": "object", "required": ["any"], "additionalProperties": false, "properties": {"any": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}}}},
+        {"type": "object", "required": ["not"], "additionalProperties": false, "properties": {"not": {"$ref": "#/$defs/condition"}}},
+        {"type": "object", "required": ["fact", "op", "value"], "additionalProperties": false, "properties": {"fact": {"type": "string"}, "op": {"enum": [">=", "<=", ">", "<", "==", "!=", "in"]}, "value": {}}}
+      ]
+    },
+    "adjustment": {
+      "type": "object",
+      "required": ["label", "threshold", "applies_when", "article_ref", "source_quote"],
+      "additionalProperties": false,
+      "properties": {"label": {"type": "string"}, "threshold": {"type": "number"}, "applies_when": {"$ref": "#/$defs/condition"}, "article_ref": {"type": "string"}, "source_quote": {"type": "string", "minLength": 1}}
+    },
+    "rule": {
+      "type": "object",
+      "required": ["rule_id", "article", "article_ref", "title", "target", "operator", "threshold", "unit", "applies_when", "adjustments", "source_quote", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {"type": "string", "pattern": "^BTR-[A-Z0-9-]+$"},
+        "article": {"type": "string"},
+        "article_ref": {"type": "string"},
+        "title": {"type": "string"},
+        "target": {"enum": ["exit.width_mm", "exit.height_mm", "corridor.width_mm", "evac.walking_distance_m", "stair.count"]},
+        "operator": {"enum": [">=", "<="]},
+        "threshold": {"type": "number"},
+        "unit": {"enum": ["mm", "m", "count"]},
+        "applies_when": {"$ref": "#/$defs/condition"},
+        "adjustments": {"type": "array", "items": {"$ref": "#/$defs/adjustment"}},
+        "source_quote": {"type": "string", "minLength": 1},
+        "review_status": {"enum": ["draft", "review_required", "reviewed", "active", "rejected"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

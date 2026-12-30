@@ -9,6 +9,23 @@ from __future__ import annotations
 
 import re
 
+from .tables import TABLE_NL
+
+_RE_ROC_AMEND = re.compile(r"修正日期：\s*民國\s*(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日")
+
+
+def parse_amend_date(raw: str) -> str | None:
+    """從頁面抬頭讀修正日期（民國 → 西元）；讀不到時回傳 None。"""
+    from bs4 import BeautifulSoup
+
+    if not _looks_like_html(raw):
+        return None
+    m = _RE_ROC_AMEND.search(BeautifulSoup(raw, "html.parser").get_text(" ", strip=True))
+    if not m:
+        return None
+    y, mo, d = (int(x) for x in m.groups())
+    return f"{y + 1911:04d}-{mo:02d}-{d:02d}"
+
 
 def parse_raw(raw: str) -> str:
     if _looks_like_html(raw):
@@ -78,16 +95,19 @@ def _row_to_lines(row) -> list[str]:
 
     for child in article.find_all(recursive=False):
         classes = child.get("class") or []
-        text = _norm_space(child.get_text(" ", strip=True))
-        if not text:
-            continue
         if "text-pre" in classes:
             # 表格併入上一行（通常是「一、…依其規定：」），避免被切成新項
+            rows = [ln.strip() for ln in child.get_text().splitlines() if ln.strip()]
+            if not rows:
+                continue
+            table = TABLE_NL.join(rows)
             if len(out) > 1:
-                out[-1] = f"{out[-1]} {text}"
+                out[-1] = f"{out[-1]}{TABLE_NL}{table}"
             else:
-                out.append(text)
-        else:
+                out.append(table)
+            continue
+        text = _norm_space(child.get_text(" ", strip=True))
+        if text:
             out.append(text)
     return out
 

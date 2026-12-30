@@ -1,0 +1,882 @@
+{
+  "law_code": "D0070115",
+  "law_version": "2026-02-23",
+  "task": "從條文抽出所有固定數值的長度、距離、面積、數量「要求」。",
+  "guidelines": [
+    "要求：條文規定必須達到或不得超過的數值。",
+    "不算要求：適用條件（面積超過五百平方公尺者）、免除條件（…以上者得免）、依面積或人數換算的公式、時間、流量、百分比與比例。",
+    "同一條文內運算子、數值、單位都相同的要求只記一筆。",
+    "條文只寫「為二點五公尺」「每隔五公尺」而沒有指明上下限時標為 ==，評分時不比較運算子。",
+    "單位統一為 m、sqm、count。",
+    "target 只標註 Rule Engine 使用的五種。"
+  ],
+  "splits": {
+    "dev": {
+      "note": "第89–103條。抽取規則是看著這些條文寫的，分數偏樂觀。",
+      "articles": [
+        {
+          "article": "89",
+          "requirements": []
+        },
+        {
+          "article": "89-1",
+          "requirements": []
+        },
+        {
+          "article": "90",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "count",
+              "quote": "開設二處以上不同方向之出入口"
+            },
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "count",
+              "quote": "至少一處應直接通向道路"
+            },
+            {
+              "operator": ">=",
+              "value": 1.5,
+              "unit": "m",
+              "quote": "寬一‧五公尺以上之避難通路"
+            },
+            {
+              "operator": ">=",
+              "value": 3,
+              "unit": "m",
+              "quote": "其淨高不得小於三公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "寬度不得小於一‧二公尺",
+              "target": "exit.width_mm"
+            },
+            {
+              "operator": ">=",
+              "value": 1.8,
+              "unit": "m",
+              "quote": "高度不得小於一‧八公尺",
+              "target": "exit.height_mm"
+            }
+          ]
+        },
+        {
+          "article": "90-1",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "m",
+              "quote": "每處出入口之寬度不得小於二公尺",
+              "target": "exit.width_mm"
+            },
+            {
+              "operator": ">=",
+              "value": 1.8,
+              "unit": "m",
+              "quote": "高度不得小於一．八公尺",
+              "target": "exit.height_mm"
+            },
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "出入口每處寬度不得小於一‧二公尺",
+              "target": "exit.width_mm"
+            }
+          ]
+        },
+        {
+          "article": "91",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "每處出入口寬度，不得小於一‧二公尺",
+              "target": "exit.width_mm"
+            }
+          ]
+        },
+        {
+          "article": "92",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2.4,
+              "unit": "m",
+              "quote": "供教室使用部分｜二‧四○公尺以上",
+              "target": "corridor.width_mm"
+            },
+            {
+              "operator": ">=",
+              "value": 1.8,
+              "unit": "m",
+              "quote": "供教室使用部分｜一‧八○公尺以上",
+              "target": "corridor.width_mm"
+            },
+            {
+              "operator": ">=",
+              "value": 1.6,
+              "unit": "m",
+              "quote": "Ｆ–１組｜一‧六○公尺以上",
+              "target": "corridor.width_mm"
+            },
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "走廊寬度不得小於一‧二公尺",
+              "target": "corridor.width_mm"
+            }
+          ]
+        },
+        {
+          "article": "93",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "count",
+              "quote": "應設置一座以上之直通樓梯",
+              "target": "stair.count"
+            },
+            {
+              "operator": "<=",
+              "value": 30,
+              "unit": "m",
+              "quote": "不得超過三十公尺",
+              "target": "evac.walking_distance_m"
+            },
+            {
+              "operator": "<=",
+              "value": 70,
+              "unit": "m",
+              "quote": "不得超過七十公尺",
+              "target": "evac.walking_distance_m"
+            },
+            {
+              "operator": "<=",
+              "value": 50,
+              "unit": "m",
+              "quote": "不得超過五十公尺",
+              "target": "evac.walking_distance_m"
+            },
+            {
+              "operator": "<=",
+              "value": 20,
+              "unit": "m",
+              "quote": "三十公尺者減為二十公尺",
+              "target": "evac.walking_distance_m"
+            },
+            {
+              "operator": "<=",
+              "value": 40,
+              "unit": "m",
+              "quote": "不得超過四十公尺",
+              "target": "evac.walking_distance_m"
+            }
+          ]
+        },
+        {
+          "article": "94",
+          "requirements": []
+        },
+        {
+          "article": "95",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "count",
+              "quote": "設置二座以上之直通樓梯",
+              "target": "stair.count"
+            }
+          ]
+        },
+        {
+          "article": "96",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "count",
+              "quote": "直通樓梯應至少有一座為安全梯"
+            }
+          ]
+        },
+        {
+          "article": "96-1",
+          "requirements": []
+        },
+        {
+          "article": "97",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.9,
+              "unit": "m",
+              "quote": "其寬度不得小於九十公分"
+            },
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "m",
+              "quote": "不得小於二公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "sqm",
+              "quote": "應在二平方公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "count",
+              "quote": "應至少有一座於各樓層僅設一處出入口"
+            }
+          ]
+        },
+        {
+          "article": "97-1",
+          "requirements": []
+        },
+        {
+          "article": "98",
+          "requirements": []
+        },
+        {
+          "article": "99",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 6,
+              "unit": "m",
+              "quote": "任一邊邊長不得小於六公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 200,
+              "unit": "sqm",
+              "quote": "各處面積均不得小於二百平方公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 4,
+              "unit": "m",
+              "quote": "最小寬度不得小於四公尺"
+            }
+          ]
+        },
+        {
+          "article": "99-1",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "count",
+              "quote": "分隔為二個以上之區劃"
+            },
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "寬度應為一百二十公分以上"
+            }
+          ]
+        },
+        {
+          "article": "100",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.5,
+              "unit": "m",
+              "quote": "自天花板下垂五十公分以上"
+            }
+          ]
+        },
+        {
+          "article": "101",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 45,
+              "unit": "m",
+              "quote": "不得超過四十五公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 0.8,
+              "unit": "m",
+              "quote": "天花板下八十公分範圍內"
+            },
+            {
+              "operator": ">=",
+              "value": 0.8,
+              "unit": "m",
+              "quote": "距離樓地板面八十公分以上"
+            },
+            {
+              "operator": "<=",
+              "value": 1.5,
+              "unit": "m",
+              "quote": "一．五公尺以下之牆面"
+            },
+            {
+              "operator": "==",
+              "value": 1.8,
+              "unit": "m",
+              "quote": "高出樓地板面一．八公尺之位置"
+            }
+          ]
+        },
+        {
+          "article": "102",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "sqm",
+              "quote": "其面積不得小於二平方公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 3,
+              "unit": "sqm",
+              "quote": "二者兼用時，不得小於三平方公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 4,
+              "unit": "sqm",
+              "quote": "開設面積在四平方公尺以上之排煙口"
+            },
+            {
+              "operator": ">=",
+              "value": 6,
+              "unit": "sqm",
+              "quote": "不得小於六平方公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 9,
+              "unit": "sqm",
+              "quote": "不得小於九平方公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "sqm",
+              "quote": "不得小於一平方公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1.5,
+              "unit": "sqm",
+              "quote": "不得小於一‧五平方公尺"
+            }
+          ]
+        },
+        {
+          "article": "103",
+          "requirements": []
+        }
+      ]
+    },
+    "test": {
+      "note": "從其餘含長度單位且少於 900 字的 171 條中隨機抽 15 條（seed=42）。抽取規則凍結後才標註，之後沒有再改規則。",
+      "articles": [
+        {
+          "article": "4-3",
+          "requirements": []
+        },
+        {
+          "article": "10",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 1.5,
+              "unit": "m",
+              "quote": "高度應在一‧五公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 4.6,
+              "unit": "m",
+              "quote": "垂直淨距離不得小於四．六公尺"
+            }
+          ]
+        },
+        {
+          "article": "14",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 9,
+              "unit": "m",
+              "quote": "建築物之高度不得超過九公尺"
+            }
+          ]
+        },
+        {
+          "article": "38",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 1.1,
+              "unit": "m",
+              "quote": "不得小於一‧一○公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "十層以上者，不得小於一‧二○公尺"
+            }
+          ]
+        },
+        {
+          "article": "39-1",
+          "requirements": []
+        },
+        {
+          "article": "43",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.8,
+              "unit": "sqm",
+              "quote": "不得小於零點八平方公尺"
+            }
+          ]
+        },
+        {
+          "article": "45",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "m",
+              "quote": "相對之水平淨距離應在二公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "m",
+              "quote": "其水平淨距離應在一公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 1.1,
+              "unit": "m",
+              "quote": "窗臺高度不得小於一‧一○公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1.2,
+              "unit": "m",
+              "quote": "十層以上不得小於一‧二○公尺"
+            }
+          ]
+        },
+        {
+          "article": "50",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.1,
+              "unit": "m",
+              "quote": "高出地面十公分以上"
+            }
+          ]
+        },
+        {
+          "article": "80",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.5,
+              "unit": "m",
+              "quote": "突出建築物外牆面五十公分以上"
+            }
+          ]
+        },
+        {
+          "article": "86",
+          "requirements": []
+        },
+        {
+          "article": "115",
+          "requirements": []
+        },
+        {
+          "article": "183",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "m",
+              "quote": "寬度，不得小於二公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 20,
+              "unit": "m",
+              "quote": "步行距離不得超過二十公尺"
+            }
+          ]
+        },
+        {
+          "article": "251",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.1,
+              "unit": "m",
+              "quote": "管徑應為一百公厘以上"
+            }
+          ]
+        },
+        {
+          "article": "278",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 1,
+              "unit": "count",
+              "quote": "應設一處裝卸位"
+            },
+            {
+              "operator": ">=",
+              "value": 13,
+              "unit": "m",
+              "quote": "長度不得小於十三公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 4,
+              "unit": "m",
+              "quote": "寬度不得小於四公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 4.2,
+              "unit": "m",
+              "quote": "淨高不得低於四點二公尺"
+            }
+          ]
+        },
+        {
+          "article": "300",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 9,
+              "unit": "m",
+              "quote": "但不超過九公尺"
+            }
+          ]
+        }
+      ]
+    },
+    "test2": {
+      "note": "從剩下的 156 條中隨機抽 15 條（seed=43）。在任何方法執行之前標註，用來比較規則式與修改後的 LLM prompt。",
+      "articles": [
+        {
+          "article": "4-1",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.9,
+              "unit": "m",
+              "quote": "應設置高度自基地地面起算九十公分以上之防水閘門"
+            }
+          ]
+        },
+        {
+          "article": "24",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 36,
+              "unit": "m",
+              "quote": "建築物高度不得超過三十六公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 12,
+              "unit": "count",
+              "quote": "不得超過三十六公尺及十二層樓"
+            }
+          ]
+        },
+        {
+          "article": "46-4",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.15,
+              "unit": "m",
+              "quote": "含粉刷總厚度在十五公分以上"
+            },
+            {
+              "operator": ">=",
+              "value": 0.22,
+              "unit": "m",
+              "quote": "含粉刷總厚度在二十二公分以上"
+            },
+            {
+              "operator": ">=",
+              "value": 0.075,
+              "unit": "m",
+              "quote": "厚度在七點五公分以上"
+            },
+            {
+              "operator": ">=",
+              "value": 0.12,
+              "unit": "m",
+              "quote": "牆總厚度在十二公分以上"
+            }
+          ]
+        },
+        {
+          "article": "60",
+          "requirements": [
+            {
+              "operator": "==",
+              "value": 2.5,
+              "unit": "m",
+              "quote": "每輛停車位為寬二點五公尺"
+            },
+            {
+              "operator": "==",
+              "value": 5.5,
+              "unit": "m",
+              "quote": "長五點五公尺"
+            },
+            {
+              "operator": "==",
+              "value": 6,
+              "unit": "m",
+              "quote": "停車位長度為六公尺"
+            },
+            {
+              "operator": "==",
+              "value": 4,
+              "unit": "m",
+              "quote": "大客車每輛停車位為寬四公尺"
+            },
+            {
+              "operator": "==",
+              "value": 12.4,
+              "unit": "m",
+              "quote": "長十二點四公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1.8,
+              "unit": "m",
+              "quote": "淨高一點八公尺以上"
+            },
+            {
+              "operator": "==",
+              "value": 2.2,
+              "unit": "m",
+              "quote": "寬得為二點二公尺"
+            },
+            {
+              "operator": ">=",
+              "value": 1.6,
+              "unit": "m",
+              "quote": "淨高為一點六公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 3.5,
+              "unit": "m",
+              "quote": "應留設寬三點五公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 5.7,
+              "unit": "m",
+              "quote": "長五點七公尺以上"
+            },
+            {
+              "operator": "<=",
+              "value": 40,
+              "unit": "sqm",
+              "quote": "最大不得超過四十平方公尺"
+            }
+          ]
+        },
+        {
+          "article": "131",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 3,
+              "unit": "m",
+              "quote": "三公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "m",
+              "quote": "二公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 4,
+              "unit": "m",
+              "quote": "四公尺以上"
+            },
+            {
+              "operator": ">=",
+              "value": 6,
+              "unit": "m",
+              "quote": "六公尺以上"
+            }
+          ]
+        },
+        {
+          "article": "164-1",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 1,
+              "unit": "count",
+              "quote": "每住宅單位限設一處"
+            },
+            {
+              "operator": ">=",
+              "value": 6,
+              "unit": "m",
+              "quote": "深度達六公尺以上之法定空地"
+            },
+            {
+              "operator": ">=",
+              "value": 15,
+              "unit": "sqm",
+              "quote": "每處面積不得小於十五平方公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 6,
+              "unit": "m",
+              "quote": "挑空樓層高度不得超過六公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 4.2,
+              "unit": "m",
+              "quote": "地面一層樓層高度不得超過四點二公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 3.6,
+              "unit": "m",
+              "quote": "樓層高度均不得超過三點六公尺"
+            }
+          ]
+        },
+        {
+          "article": "166-1",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 4.2,
+              "unit": "m",
+              "quote": "應不超過四點二公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 3.6,
+              "unit": "m",
+              "quote": "應不超過三點六公尺"
+            },
+            {
+              "operator": "<=",
+              "value": 15,
+              "unit": "m",
+              "quote": "不得超過十五公尺"
+            }
+          ]
+        },
+        {
+          "article": "208",
+          "requirements": [
+            {
+              "operator": "<=",
+              "value": 1,
+              "unit": "m",
+              "quote": "十八公斤以上者不得超過一公尺"
+            }
+          ]
+        },
+        {
+          "article": "220",
+          "requirements": []
+        },
+        {
+          "article": "223",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 0.15,
+              "unit": "m",
+              "quote": "直徑十五公分以上"
+            }
+          ]
+        },
+        {
+          "article": "252",
+          "requirements": []
+        },
+        {
+          "article": "265",
+          "requirements": [
+            {
+              "operator": ">=",
+              "value": 2,
+              "unit": "m",
+              "quote": "應有二公尺以上之距離"
+            }
+          ]
+        },
+        {
+          "article": "298",
+          "requirements": []
+        },
+        {
+          "article": "311",
+          "requirements": []
+        },
+        {
+          "article": "318",
+          "requirements": [
+            {
+              "operator": "==",
+              "value": 5,
+              "unit": "m",
+              "quote": "每隔五公尺標記"
+            },
+            {
+              "operator": "==",
+              "value": 4,
+              "unit": "m",
+              "quote": "每隔四公尺標記"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

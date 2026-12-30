@@ -19,6 +19,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="全國法規資料庫 ETL 與條文切分")
     parser.add_argument("--law", required=True, help="法規代碼 PCode，例如 D0070115")
     parser.add_argument("--refresh", action="store_true", help="忽略快取，重新線上抓取")
+    parser.add_argument(
+        "--insecure", action="store_true", help="關閉 TLS 憑證驗證（不建議，僅供憑證異常時除錯）"
+    )
     parser.add_argument("--base-dir", default=".", help="專案根目錄（預設當前目錄）")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
@@ -28,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         format="%(levelname)s %(message)s",
     )
 
-    result = run(args.law, base_dir=args.base_dir, refresh=args.refresh)
+    result = run(args.law, base_dir=args.base_dir, refresh=args.refresh, insecure=args.insecure)
     law = result["law"]
     print(
         f"{law['law_code']} {law['law_name']} | "

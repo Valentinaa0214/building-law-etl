@@ -3,7 +3,7 @@
 
 用法：
   python extract_rules.py --law-json data/output/D0070115.json --chapter-prefix 第四章
-  python extract_rules.py --law-json data/output/D0070115.json --flnos 90,91,92,93,95
+  python extract_rules.py --law-json data/output/D0070115.json --flnos 90,90-1,91,92,93,95
   python extract_rules.py --law-json data/output/D0070115.json --provider openai
 """
 
@@ -14,9 +14,10 @@ import json
 import os
 import sys
 
+from law_etl.env import load_dotenv
+from law_etl.review import write_review_sheet
 from law_etl.rule_extract import extract_law
 from law_etl.rule_schema import validate_rules
-from law_etl.review import write_review_sheet
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--provider", default="heuristic", choices=["heuristic", "openai"])
     p.add_argument("--out-dir", default="data/output/rules")
     args = p.parse_args(argv)
+    load_dotenv()
 
     with open(args.law_json, encoding="utf-8") as f:
         law = json.load(f)

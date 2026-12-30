@@ -1,0 +1,30 @@
+[project]
+name = "building-law-etl"
+version = "1.0.0"
+description = "台灣建築法規 → 可驗證規則 → 合規檢查"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["requests>=2.31", "certifi", "beautifulsoup4>=4.12"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
+rag = ["chromadb>=0.5"]
+dev = ["pytest>=8.0", "jsonschema>=4.20", "fastapi>=0.110", "httpx>=0.27", "openpyxl>=3.1", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["law_etl", "rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,29 @@
+{
+  "name": "十六層商場（刻意放入違規與缺漏）",
+  "building_use": ["B-2"],
+  "fire_resistant": true,
+  "building_floors": 16,
+  "floors": [
+    {
+      "id": "1F", "floor_index": 1, "is_evacuation_floor": true,
+      "exits": [
+        {"id": "1F-大門", "kind": "building_to_outdoor", "width_mm": 1500, "height_mm": 2100},
+        {"id": "1F-樓梯出口", "kind": "stair_to_outdoor", "width_mm": 1300, "height_mm": 2100}
+      ]
+    },
+    {
+      "id": "5F", "floor_index": 5, "is_evacuation_floor": false,
+      "is_directly_above_evacuation_floor": false, "floor_area_sqm": 1800,
+      "corridors": [{"id": "5F-走廊", "width_mm": 1400, "both_sides_habitable": true}],
+      "stairs": {"direct_stair_count": 2}
+    },
+    {
+      "id": "16F", "floor_index": 16, "is_evacuation_floor": false,
+      "is_directly_above_evacuation_floor": false,
+      "habitable_area_sqm": 900, "floor_area_sqm": 1200,
+      "corridors": [{"id": "16F-走廊", "width_mm": 1700, "both_sides_habitable": true}],
+      "rooms": [{"id": "16F-餐廳", "evac": {"walking_distance_m": 28}}],
+      "stairs": {"direct_stair_count": 2}
+    }
+  ]
+}

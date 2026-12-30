@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Building v1",
+  "description": "check.py 與 POST /v1/check 的輸入。除了 floors 與 floor_index 以外都可以省略；省略的欄位若會影響結論，引擎回報 needs_review。",
+  "type": "object",
+  "required": ["floors"],
+  "properties": {
+    "name": {"type": "string"},
+    "building_use": {"type": "array", "items": {"type": "string"}, "description": "用途類組，例如 B-2、H-2；各樓層或各構件可另外覆寫"},
+    "fire_resistant": {"type": "boolean", "description": "防火構造或使用不燃材料建造"},
+    "building_floors": {"type": "integer", "minimum": 1},
+    "total_floor_area_sqm": {"type": "number", "minimum": 0},
+    "is_dwelling": {"type": "boolean"},
+    "is_collective_housing": {"type": "boolean"},
+    "floors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["floor_index"],
+        "properties": {
+          "id": {"type": "string"},
+          "floor_index": {"type": "integer", "not": {"const": 0}, "description": "地面層為 1，地下一層為 -1"},
+          "building_use": {"type": "array", "items": {"type": "string"}},
+          "is_evacuation_floor": {"type": "boolean"},
+          "is_directly_above_evacuation_floor": {"type": "boolean"},
+          "floor_area_sqm": {"type": "number", "minimum": 0, "description": "該層樓地板面積"},
+          "habitable_area_sqm": {"type": "number", "minimum": 0, "description": "該層居室樓地板面積合計"},
+          "ward_area_sqm": {"type": "number", "minimum": 0, "description": "該層病房樓地板面積"},
+          "exits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "kind": {"enum": ["stair_to_outdoor", "building_to_outdoor", "floor_exit"], "description": "直通樓梯開向屋外（第90條）｜建築物開向屋外（第90條之1）｜樓層通往走廊或樓梯間（第91條）"},
+                "width_mm": {"type": "number", "minimum": 0},
+                "height_mm": {"type": "number", "minimum": 0}
+              }
+            }
+          },
+          "corridors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "width_mm": {"type": "number", "minimum": 0},
+                "both_sides_habitable": {"type": "boolean"},
+                "is_classroom_part": {"type": "boolean"}
+              }
+            }
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "evac": {"type": "object", "properties": {"walking_distance_m": {"type": "number", "minimum": 0, "description": "隔間後實際可行的步行距離，不是直線距離"}}},
+                "is_duplex_inner_level": {"type": "boolean"},
+                "is_live_audience_studio": {"type": "boolean"}
+              }
+            }
+          },
+          "stairs": {"type": "object", "properties": {"direct_stair_count": {"type": "integer", "minimum": 0}}}
+        }
+      }
+    }
+  }
+}
