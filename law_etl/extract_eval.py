@@ -11,8 +11,17 @@ _TO_SI = {"mm": ("m", 0.001), "cm": ("m", 0.01), "m": ("m", 1), "sqm": ("sqm", 1
 
 
 def key_of(operator: str, value: float, unit: str) -> tuple:
-    si, factor = _TO_SI.get(unit, (unit, 1))
+    """單位統一為 m、sqm、count；其他單位（時效、流量…）回傳 None，不在任務範圍內。"""
+    si, factor = _TO_SI.get(unit, (None, 1))
     return operator, round(float(value) * factor, 4), si
+
+
+def _find(gold: dict[tuple, dict], key: tuple) -> tuple | None:
+    """gold 標 == 代表條文沒寫明上下限，此時不比較運算子。"""
+    if key in gold:
+        return key
+    loose = ("==", *key[1:])
+    return loose if loose in gold else None
 
 
 def naive_baseline(article: dict) -> list[dict]:
@@ -34,7 +43,7 @@ def naive_baseline(article: dict) -> list[dict]:
 def score(split: dict, articles: dict[str, dict], extract) -> dict:
     """extract(article) → Rule Spec 草稿 list。"""
     tp = fp = fn = exact = 0
-    target_ok = target_n = quotes_ok = quotes_n = 0
+    target_ok = target_n = quotes_ok = quotes_n = out_of_scope = 0
     errors: list[dict] = []
     for item in split["articles"]:
         flno = item["article"]
@@ -49,7 +58,11 @@ def score(split: dict, articles: dict[str, dict], extract) -> dict:
         gold = {key_of(g["operator"], g["value"], g["unit"]): g for g in item["requirements"]}
         pred: dict[tuple, dict] = {}
         for r in rules:
-            pred.setdefault(key_of(r.get("operator"), r["threshold"], r.get("unit")), r)
+            key = key_of(r.get("operator"), r["threshold"], r.get("unit"))
+            if key[2] is None:
+                out_of_scope += 1
+                continue
+            pred.setdefault(_find(gold, key) or key, r)
 
         hit = gold.keys() & pred.keys()
         tp += len(hit)
@@ -75,5 +88,6 @@ def score(split: dict, articles: dict[str, dict], extract) -> dict:
         "article_exact_match": round(exact / len(split["articles"]), 3),
         "target_accuracy": round(target_ok / target_n, 3) if target_n else None,
         "verbatim_quote_rate": round(quotes_ok / quotes_n, 3) if quotes_n else None,
+        "out_of_scope": out_of_scope,
         "errors": sorted(errors, key=lambda e: (e["article"], e["type"], str(e["key"]))),
     }
