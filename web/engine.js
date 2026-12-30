@@ -68,7 +68,8 @@
         applied.push(adj);
       } else if (v === null) adjMissing = adjMissing.concat(miss);
     }
-    const threshold = rule.operator[0] === "<" ? Math.min(...certain) : Math.max(...certain);
+    const strictest = rule.operator[0] === "<" ? (l) => Math.min(...l) : (l) => Math.max(...l);
+    const threshold = strictest(certain);
     const field = TARGET_FIELDS[rule.target];
     const actual = facts[field];
     const ok = (list) => list.every((t) => compare[rule.operator](actual, t));
@@ -92,6 +93,7 @@
     const binding = applied.filter((a) => a.threshold === threshold && threshold !== rule.threshold);
     return {
       rule, status, threshold, binding,
+      worstCase: strictest(possible), // 未知條件全部成立時的門檻，供畫面顯示
       actual: known(actual) ? actual : null,
       missing: [...new Set(missing)].sort(),
     };

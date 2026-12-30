@@ -3,119 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>逃生法規審圖桌</title>
-<meta name="claude:search" content="台灣建築技術規則第89至95條的互動合規檢查。調整用途、樓層、走廊寬度、步行距離等數值，平面圖會跟著變，不合格處以紅筆圈出並附法條原文。Building code compliance checker with a live floor plan.">
-<meta name="description" content="調整樓層條件，即時檢查是否符合建築技術規則的走廊、出入口、步行距離與樓梯規定，每個結論都附法條原文。">
+<title>逃生法規檢查</title>
+<meta name="claude:search" content="輸入一層樓的用途與尺寸，檢查是否符合台灣建築技術規則第89至95條的逃生規定。小綠人會沿著逃生路線跑，超過法定距離就停下來；每項結論附法條原文。Building egress code checker with an animated exit-sign runner.">
+<meta name="description" content="輸入一層樓的用途與尺寸，檢查走廊、出入口、步行距離與樓梯是否符合建築技術規則，每項結論都附法條原文。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007a4a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12l4 7M18 19l-5 3 1 5M18 19l4 4 5-1M14 13l-5 2-2-3M15 13l6 0 2 3'/%3E%3C/g%3E%3Ccircle cx='12' cy='7' r='2.8' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;
---desk:light-dark(#0b6b3a,#08331e);--ondesk:#fff;
---paper:light-dark(#fff,#151b18);--ink:light-dark(#16211b,#e9efeb);--soft:light-dark(#55625b,#a3b0a9);
---line:light-dark(#d5dcd8,#33403a);--room:light-dark(#eef2f0,#1f2824);
---red:light-dark(#cf1f1a,#ff7a70);--amber:light-dark(#8a5a00,#f0b94a);--ok:light-dark(#0b6b3a,#63c98e)}
+--bg:light-dark(#fff,#0e1512);--ink:light-dark(#11201a,#eaf2ee);--soft:light-dark(#52625a,#9fb0a7);
+--line:light-dark(#dbe3df,#2b3a33);--field:light-dark(#fff,#16201b);--edge:light-dark(#8b9a92,#5b6d64);
+--green:light-dark(#007a4a,#3ecb8c);--red:light-dark(#c4231c,#ff8178);--amber:light-dark(#8a5a00,#f0b94a);
+--lit:#007a4a;--unlit:light-dark(#1b2622,#1a2420)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:auto;padding-inline:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1160px;margin:auto;padding-inline:20px}
+h1,h2,h3,p{margin:0}
 a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--desk);color:var(--ondesk);padding-block:22px 18px}
-header .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
-h1{margin:0;font-weight:900;font-size:clamp(28px,4.2vw,42px);line-height:1.1}
-header p{margin:6px 0 0;max-width:34em}
-.presets{display:flex;flex-wrap:wrap;gap:8px}
-.presets button{min-height:44px;padding:0 16px;border:1px solid #ffffff8c;background:none;color:#fff;font:inherit;font-size:15px;font-weight:500;line-height:1;border-radius:3px;cursor:pointer}
-.presets button:hover{background:#ffffff1f}
-.presets button[aria-pressed=true]{background:#fff;color:#0b5a31;border-color:#fff}
+.top{padding-block:36px 24px}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.15;letter-spacing:-.01em}
+.top p{margin-top:8px;color:var(--soft);text-wrap:pretty}
+.ex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.ex button{display:block;text-align:start;padding:12px 14px;min-height:76px;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.ex button:hover{border-color:var(--edge)}
+.ex button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.ex b{display:block;font-weight:700;line-height:1.4}
+.ex span{display:block;font-size:14px;line-height:1.45;color:var(--soft)}
+@media(max-width:900px){.top{padding-block:24px 18px}
+.ex{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:200px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:2px 20px 8px;scroll-padding-inline:20px}.ex button{scroll-snap-align:start}}
 </style>
-<header><div class="wrap">
-  <div><h1>逃生法規審圖桌</h1>
-  <p>改變這層樓的尺寸與用途，看它是否符合《建築技術規則》的逃生規定。不合格處會用紅筆圈起來。</p></div>
-  <div class="presets" id="presets" role="group" aria-label="範例"></div>
-</div></header>
+<header class="top wrap">
+  <h1>這層樓的逃生設計合規嗎？</h1>
+  <p>填入用途和尺寸，立刻對照《建築技術規則》。先選一個範例看看，再改成你自己的數字。</p>
+  <div class="ex" id="ex" role="group" aria-label="範例"></div>
+</header>
 
 <style>
-main{display:grid;grid-template:"plan res" auto "form res" 1fr/minmax(0,1.55fr) minmax(0,1fr);gap:18px 28px;padding-block:24px 40px;align-items:start}
-.plan{grid-area:plan}form{grid-area:form}.res{grid-area:res}
-@media(max-width:900px){main{grid-template:"plan" "res" "form"/minmax(0,1fr)}}
-#plan{display:block;width:100%;height:auto;overflow:visible}
-#plan text{font-family:"Noto Sans TC",sans-serif;fill:var(--ink)}
-#plan .pen{font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-weight:700;fill:var(--red)}
-#plan .penq{font-family:"LXGW WenKai TC","Noto Sans TC",cursive;font-weight:700;fill:var(--amber)}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px;padding-top:18px;border-top:2px solid var(--ink)}
-.f label,.f .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px}
-.f output{font-weight:700;font-variant-numeric:tabular-nums}
-.f input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--desk);cursor:pointer}
-.f select{width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--soft);border-radius:3px}
-.c label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
-.c input{width:20px;height:20px;accent-color:var(--desk);flex:none}
-[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;padding-block:8px 56px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:96px}}
+form{display:grid;gap:22px}
+fieldset{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+legend{padding:0 0 8px;font-weight:700}
+.w{grid-column:1/-1}
+.f label{display:block;font-size:15px;margin-bottom:4px}
+.box{display:flex;align-items:center;height:46px;background:var(--field);border:1px solid var(--edge);border-radius:8px}
+.box:focus-within{outline:3px solid var(--green);outline-offset:1px}
+.box input,.f select{flex:1;width:100%;height:100%;padding:0 12px;font:inherit;font-size:17px;font-variant-numeric:tabular-nums;color:inherit;background:none;border:0;outline:0}
+.box i{font-style:normal;color:var(--soft);padding-inline-end:12px;font-size:15px}
+.f select{height:46px;font-size:16px;background:var(--field);border:1px solid var(--edge);border-radius:8px}
+.f.bad .box{border-color:var(--red)}
+.err{color:var(--red);font-size:14px;line-height:1.45}.err:not(:empty){margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:var(--field)}
+.seg label{margin:0;position:relative;display:grid;place-items:center;height:44px;font-size:15px;cursor:pointer}
+.seg label+label{border-inline-start:1px solid var(--line)}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--green);color:var(--bg);font-weight:700}
+.seg label:has(:focus-visible){outline:3px solid var(--green);outline-offset:-5px;outline-color:currentColor}
+.c label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.c input{width:20px;height:20px;margin:0;accent-color:var(--lit);flex:none}
+.hint{font-size:14px;color:var(--soft)}
+.clear{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <main class="wrap">
-<div class="plan"><svg id="plan" role="img" aria-label="樓層平面示意圖"></svg></div>
-  <form id="form" aria-label="樓層條件">
-    <div class="f"><label for="use">用途</label><select id="use"></select></div>
-    <div class="f"><label for="floor">樓層 <output id="floor-o"></output></label><input type="range" id="floor" min="-2" max="25"></div>
-    <div class="f" data-show="ground"><label for="kind">出入口類型</label><select id="kind"><option value="building_to_outdoor">建築物的大門</option><option value="stair_to_outdoor">直通樓梯的出口</option></select></div>
-    <div class="f"><label for="exit">出入口寬度 <output id="exit-o"></output></label><input type="range" id="exit" min="800" max="2600" step="50"></div>
-    <div class="f"><label for="corridor">走廊寬度 <output id="corridor-o"></output></label><input type="range" id="corridor" min="900" max="2800" step="50"></div>
-    <div class="f" data-show="upper"><label for="walk">最遠步行距離 <output id="walk-o"></output></label><input type="range" id="walk" min="10" max="80"></div>
-    <div class="f" data-show="upper"><label for="stairs">直通樓梯 <output id="stairs-o"></output></label><input type="range" id="stairs" min="1" max="3"></div>
-    <div class="f"><label for="area">該層樓地板面積 <output id="area-o"></output></label><input type="range" id="area" min="60" max="1500" step="20"></div>
-    <div class="f"><label for="room">該層居室面積 <output id="room-o"></output></label><input type="range" id="room" min="20" max="1200" step="20"></div>
-    <div class="f" data-show="F-1"><label for="ward">病房面積 <output id="ward-o"></output></label><input type="range" id="ward" min="0" max="600" step="10"></div>
-    <div class="f" data-show="C I"><label for="total">建築總樓層 <output id="total-o"></output></label><input type="range" id="total" min="1" max="25"></div>
-    <div class="f"><label for="fire">防火構造或不燃材料</label><select id="fire"><option value="yes">是</option><option value="no">不是</option><option value="">不確定</option></select></div>
-    <div class="c"><label for="both"><input type="checkbox" id="both">走廊兩側都有居室</label></div>
-    <div class="c" data-show="D-3 D-4 D-5"><label for="classroom"><input type="checkbox" id="classroom">供教室使用</label></div>
-    <div class="c" data-show="C"><label for="studio"><input type="checkbox" id="studio">有現場觀眾的電視攝影場</label></div>
-    <div class="c" data-show="collective"><label for="duplex"><input type="checkbox" id="duplex">複層住宅內沒有出入口的樓層</label></div>
-  </form>
+<form id="form" novalidate aria-label="樓層資料">
+  <p class="hint">不知道的欄位可以留空，會影響結論時才會提醒你補。</p>
+  <fieldset><legend>這層樓</legend>
+    <div class="f w"><label for="use">用途</label><select id="use"></select></div>
+    <div class="f"><label for="floor">樓層</label><div class="box"><input id="floor" type="number" inputmode="text" step="1" aria-describedby="floor-e"><i>樓</i></div><p class="err" id="floor-e" aria-live="polite"></p></div>
+    <div class="f" data-show="C I"><label for="total">建築總樓層</label><div class="box"><input id="total" type="number" inputmode="numeric" min="1" step="1" aria-describedby="total-e"><i>層</i></div><p class="err" id="total-e" aria-live="polite"></p></div>
+    <div class="f w"><label id="fire-l">防火構造或使用不燃材料</label>
+      <div class="seg" role="radiogroup" aria-labelledby="fire-l"><label><input type="radio" name="fire" value="yes">是</label><label><input type="radio" name="fire" value="no">不是</label><label><input type="radio" name="fire" value="">不確定</label></div></div>
+  </fieldset>
+  <fieldset><legend>尺寸</legend>
+    <div class="f w" data-show="ground"><label for="kind">出入口類型</label><select id="kind"><option value="building_to_outdoor">建築物的大門</option><option value="stair_to_outdoor">直通樓梯的出口</option><option value="">不確定</option></select></div>
+    <div class="f" data-show="upper"><label for="walk">到樓梯口步行距離</label><div class="box"><input id="walk" type="number" inputmode="decimal" min="0" step="any" aria-describedby="walk-e"><i>m</i></div><p class="err" id="walk-e" aria-live="polite"></p></div>
+    <div class="f" data-show="upper"><label for="stairs">直通樓梯</label><div class="box"><input id="stairs" type="number" inputmode="numeric" min="0" step="1" aria-describedby="stairs-e"><i>座</i></div><p class="err" id="stairs-e" aria-live="polite"></p></div>
+    <div class="f"><label for="corridor">走廊寬度</label><div class="box"><input id="corridor" type="number" inputmode="numeric" min="0" step="any" aria-describedby="corridor-e"><i>mm</i></div><p class="err" id="corridor-e" aria-live="polite"></p></div>
+    <div class="f"><label for="exit">出入口寬度</label><div class="box"><input id="exit" type="number" inputmode="numeric" min="0" step="any" aria-describedby="exit-e"><i>mm</i></div><p class="err" id="exit-e" aria-live="polite"></p></div>
+    <div class="c w"><label for="both"><input type="checkbox" id="both">走廊兩側都有居室</label></div>
+    <div class="c w" data-show="D-3 D-4 D-5"><label for="classroom"><input type="checkbox" id="classroom">供教室使用</label></div>
+    <div class="c w" data-show="C"><label for="studio"><input type="checkbox" id="studio">有現場觀眾的電視攝影場</label></div>
+    <div class="c w" data-show="collective"><label for="duplex"><input type="checkbox" id="duplex">複層住宅內沒有出入口的樓層</label></div>
+  </fieldset>
+  <fieldset><legend>面積</legend>
+    <div class="f"><label for="area">該層樓地板</label><div class="box"><input id="area" type="number" inputmode="decimal" min="0" step="any" aria-describedby="area-e"><i>㎡</i></div><p class="err" id="area-e" aria-live="polite"></p></div>
+    <div class="f"><label for="room">該層居室</label><div class="box"><input id="room" type="number" inputmode="decimal" min="0" step="any" aria-describedby="room-e"><i>㎡</i></div><p class="err" id="room-e" aria-live="polite"></p></div>
+    <div class="f" data-show="F-1"><label for="ward">病房</label><div class="box"><input id="ward" type="number" inputmode="decimal" min="0" step="any" aria-describedby="ward-e"><i>㎡</i></div><p class="err" id="ward-e" aria-live="polite"></p></div>
+  </fieldset>
+  <button class="clear" type="button" id="clear">全部清空，自己填</button>
+</form>
 
 <style>
-#sum{margin:0 0 4px;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2}
-#sum.fail{color:var(--red)}#sum.needs_review{color:var(--amber)}#sum.pass{color:var(--ok)}
-#res article{border-top:1px solid var(--line);padding-block:14px}
-#res h3{margin:0;font-size:17px;line-height:1.4}
-#res p{margin:4px 0 0}
-#res .fail h3,#res .fail .v{color:var(--red)}#res .needs_review h3{color:var(--amber)}
-#res .v{font-weight:700}
-#res blockquote{margin:8px 0 0;padding:0;color:var(--soft);font-size:15px}
-#res .ref{font-size:14px;color:var(--soft)}
-#res details{border-top:1px solid var(--line)}
-#res summary{padding-block:12px;min-height:44px;cursor:pointer;font-weight:500;color:var(--ok)}
-#res li{margin-bottom:6px}#res ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+.res{position:sticky;top:20px}
+@media(max-width:900px){.res{position:static}}
+.sign{background:var(--unlit);color:#fff;border-radius:14px;padding:22px 24px 0;transition:background-color .35s;overflow:hidden}
+.sign.pass{background:var(--lit)}
+#sum{font-weight:900;font-size:clamp(24px,3vw,34px);line-height:1.2}
+#say{margin-top:4px;min-height:1.6em;color:#ffffffd9}
+#run{display:block;width:100%;height:auto;margin-top:6px}
+#run text{font-family:"Noto Sans TC",sans-serif;fill:#fff}
+.row{border-bottom:1px solid var(--line)}
+.row summary{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:14px 2px;cursor:pointer;list-style:none}
+.row summary::-webkit-details-marker{display:none}
+.row svg{width:22px;height:22px;margin-top:2px}
+.row .t{font-weight:500}
+.row .n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .n b{font-weight:700}
+.row .n span{display:block;font-size:14px;color:var(--soft)}
+.fail>summary svg,.fail .n b{color:var(--red)}.needs_review>summary svg{color:var(--amber)}.pass>summary svg{color:var(--green)}
+.q{padding:0 2px 16px 38px;color:var(--soft);font-size:15px}
+.q p+p{margin-top:8px}
+.none{padding:18px 2px;color:var(--soft)}
+@media(max-width:480px){.sign{padding:18px 16px 0}}
 </style>
-<section class="res" aria-label="檢查結果">
-  <p id="sum" aria-live="polite" aria-atomic="true"></p>
-  <div id="res"></div>
+<section class="res" id="res" aria-label="檢查結果">
+  <div class="sign" id="sign">
+    <p id="sum" aria-live="polite" aria-atomic="true"></p>
+    <p id="say"></p>
+    <svg id="run" role="img" aria-label="逃生路線示意"></svg>
+  </div>
+  <div id="list"></div>
 </section>
 </main>
 
 <style>
-.about{border-top:2px solid var(--ink);padding-block:28px 40px}
-.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 40px}
-.about h2{margin:0 0 8px;font-size:20px}
-.about p,.about ul{margin:0 0 10px;font-size:15px}.about ul{padding-left:20px}
+.about{border-top:1px solid var(--line);padding-block:32px 48px;font-size:15px}
+.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.about h2{font-size:18px;margin-bottom:6px}.about p+p{margin-top:8px}.about ul{margin:0;padding-left:20px}
+@media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about{padding-bottom:110px}}
+.bar{display:none}
+@media(max-width:900px){.bar{display:flex;position:fixed;inset:auto 0 0;z-index:2;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 20px;background:var(--unlit);color:#fff;font-weight:700;text-decoration:none}
+.bar.pass{background:var(--lit)}.bar span:last-child{text-decoration:underline;font-weight:500;text-underline-offset:3px}}
 </style>
-<section class="about"><div class="wrap">
-  <div><h2>結論怎麼來的</h2>
-    <p>判定由 <span id="n"></span> 條規則逐條計算，過程不使用 AI，同樣的輸入永遠得到同樣的結果。每條規則的引文都逐字比對過法條原文。</p>
-    <p>資料不足時，只有在缺的資料會改變結論時，才標成「需人工確認」。把防火構造改成「不確定」就能看到。</p></div>
-  <div><h2>這裡沒有檢查</h2><ul id="nc"></ul></div>
+<footer class="about"><div class="wrap">
+  <div><h2>怎麼判定的</h2>
+    <p>由 <span id="n"></span> 條規則直接計算，過程不使用 AI，同樣的輸入永遠得到同樣的結果。每段引文都逐字比對過法條原文。</p>
+    <p><a href="https://github.com/Valentinaa0214/building-law-etl">原始碼與評測（GitHub）</a></p></div>
+  <div><h2>沒有檢查的部分</h2><ul id="nc"></ul></div>
   <div><h2>使用限制</h2>
-    <p>僅供展示，不構成法規審查意見。平面圖是示意，不按比例。法規版本：<span id="ver"></span>。</p>
-    <p><a href="https://github.com/Valentinaa0214/building-law-etl">原始碼與評測結果（GitHub）</a></p>
-    <p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0070115">建築技術規則建築設計施工編（全國法規資料庫）</a></p></div>
-</div></section>
+    <p>僅供展示，不構成法規審查意見。「符合」只代表上面列出的項目，不代表整棟建築安全或合法。</p>
+    <p>依據 <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0070115">建築技術規則建築設計施工編</a>，<span id="ver"></span> 版。</p></div>
+</div></footer>
+<a class="bar" id="bar" href="#res"><span id="bar-s"></span><span>看結果</span></a>
 
 <script src="rules.js"></script>
 <script src="engine.js"></script>

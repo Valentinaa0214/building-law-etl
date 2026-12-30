@@ -6,7 +6,7 @@
 
 **[線上 Demo](https://valentinaa0214.github.io/building-law-etl/)**｜[評測](docs/evaluation.md)｜[規則格式與判定方式](docs/rules.md)
 
-![Demo：16 樓商場的走廊與步行距離不合格，圖上以紅筆標出](docs/demo.png)
+![Demo：16 樓商場的步行距離超過上限，小綠人跑到 20 公尺就停下來](docs/demo.png)
 
 ## 為什麼不直接問 LLM
 
